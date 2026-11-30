@@ -1,9 +1,10 @@
 "use client";
 import ReactMarkdown from "react-markdown";
 import type { PublicSource } from "@/lib/types";
+import { normalizeCitations } from "@/lib/citations";
 
 export function Markdown({ text, sources = [] }: { text: string; sources?: PublicSource[] }) {
-  const linked = text.replace(/\[S(\d+)\]/g, (original, number) => {
+  const linked = normalizeCitations(text).replace(/\[S(\d+)\]/g, (original, number) => {
     const source = sources[Number(number) - 1];
     return source ? `[S${number}](/sources/${source.id})` : original;
   });

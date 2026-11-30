@@ -1,5 +1,7 @@
 import { createHash } from "node:crypto";
 import { config } from "@/lib/config";
+import { citationNumbers } from "@/lib/citations";
+import { sameOrigin } from "@/lib/http";
 import { buildContext, searchQuestion, validateMessages } from "@/lib/chat";
 import { loadIndex } from "@/lib/index-store";
 import { embed, generateStream, parseEvents, ProviderError } from "@/lib/providers";
@@ -12,8 +14,7 @@ const encoder = new TextEncoder();
 const event = (type: string, data: unknown) => encoder.encode(`data: ${JSON.stringify({ type, ...data as object })}\n\n`);
 
 export async function POST(request: Request) {
-  const origin = request.headers.get("origin");
-  if (origin && origin !== new URL(request.url).origin) return Response.json({ error: "Unsupported origin." }, { status: 403 });
+  if (!sameOrigin(request)) return Response.json({ error: "Unsupported origin." }, { status: 403 });
   if (Number(request.headers.get("content-length")) > 20000) return Response.json({ error: "Message is too large." }, { status: 413 });
   const client = createHash("sha256").update(request.headers.get("x-forwarded-for")?.split(",")[0] || "local").digest("hex").slice(0, 24);
   const now = Date.now();
@@ -58,7 +59,7 @@ export async function POST(request: Request) {
           if (packet.usage) tokens = packet.usage;
         }
         if (!text.trim()) throw new Error("The answer was empty. Please try a shorter question.");
-        const invalidCitations = [...text.matchAll(/\[S(\d+)\]/g)].filter((m) => Number(m[1]) < 1 || Number(m[1]) > context.sources.length).length;
+        const invalidCitations = citationNumbers(text).filter((number) => number < 1 || number > context.sources.length).length;
         const metrics = { retrievalMs, generationMs: Math.round(performance.now() - generationStart), tokens, invalidCitations };
         console.info(JSON.stringify({ event: "portfolio_answer", version: index.manifest.version, ...metrics }));
         controller.enqueue(event("done", metrics));

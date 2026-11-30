@@ -12,3 +12,6 @@ review/
 eval/results/
 *.tsbuildinfo
 
+
+.vercel
+.env*

@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { config } from "../src/lib/config";
+import { citationNumbers } from "../src/lib/citations";
 import { buildContext } from "../src/lib/chat";
 import { loadIndex } from "../src/lib/index-store";
 import { embed, generateStream, parseEvents } from "../src/lib/providers";
@@ -33,7 +34,7 @@ async function main() {
         answer += (packet.choices as { delta?: { content?: string } }[] | undefined)?.[0]?.delta?.content || "";
         if (packet.usage) usage = packet.usage;
       }
-      invalidCitations = [...answer.matchAll(/\[S(\d+)\]/g)].filter((m) => Number(m[1]) < 1 || Number(m[1]) > context.sources.length).length;
+      invalidCitations = citationNumbers(answer).filter((number) => number < 1 || number > context.sources.length).length;
     }
     rows.push({ ...question, retrieved: hits.map((hit) => hit.chunk.path),
       ...(expected.size ? { hit1: Number(rank === 0), hitK: Number(rank >= 0), reciprocalRank: rank < 0 ? 0 : 1 / (rank + 1), allSources: Number([...expected].every((s) => found.has(s))) } : {}),
