@@ -1,0 +1,13 @@
+"use client";
+import ReactMarkdown from "react-markdown";
+import type { PublicSource } from "@/lib/types";
+
+export function Markdown({ text, sources = [] }: { text: string; sources?: PublicSource[] }) {
+  const linked = text.replace(/\[S(\d+)\]/g, (original, number) => {
+    const source = sources[Number(number) - 1];
+    return source ? `[S${number}](/sources/${source.id})` : original;
+  });
+  return <div className="markdown"><ReactMarkdown components={{
+    a: ({ href, children }) => <a href={href} {...(href?.startsWith("https://") ? { target: "_blank", rel: "noopener noreferrer" } : {})}>{children}</a>,
+  }}>{linked}</ReactMarkdown></div>;
+}

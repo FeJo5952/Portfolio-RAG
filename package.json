@@ -1,0 +1,32 @@
+{
+  "name": "portfolio-rag",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "tsx scripts/check-index.ts && next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "test": "tsx --test tests/*.test.ts",
+    "index:build": "tsx scripts/build-index.ts",
+    "index:check": "tsx scripts/check-index.ts",
+    "providers:check": "tsx scripts/check-providers.ts",
+    "eval": "tsx scripts/evaluate.ts",
+    "eval:answers": "tsx scripts/evaluate.ts --answers"
+  },
+  "dependencies": {
+    "@next/env": "16.4.6",
+    "next": "16.4.6",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "react-markdown": "^10.1.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "tsx": "^4.20.0",
+    "typescript": "^5.9.0"
+  },
+  "engines": { "node": ">=22" }
+}

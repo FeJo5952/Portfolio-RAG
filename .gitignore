@@ -1,0 +1,14 @@
+.env
+.env.*
+!.env.example
+.local/
+.venv/
+__pycache__/
+node_modules/
+.next/
+.vercel/
+chroma_db/
+review/
+eval/results/
+*.tsbuildinfo
+
