@@ -9,6 +9,11 @@ export function Markdown({ text, sources = [] }: { text: string; sources?: Publi
     return source ? `[S${number}](/sources/${source.id})` : original;
   });
   return <div className="markdown"><ReactMarkdown components={{
-    a: ({ href, children }) => <a href={href} {...(href?.startsWith("https://") ? { target: "_blank", rel: "noopener noreferrer" } : {})}>{children}</a>,
+    a: ({ href, children }) => {
+      const citation = href?.startsWith("/sources/") && typeof children === "string" && /^S\d+$/.test(children);
+      return <a href={href} className={citation ? "citation-link" : undefined}
+        aria-label={citation ? `Source ${children.slice(1)}` : undefined}
+        {...(href?.startsWith("https://") ? { target: "_blank", rel: "noopener noreferrer" } : {})}>{children}</a>;
+    },
   }}>{linked}</ReactMarkdown></div>;
 }
