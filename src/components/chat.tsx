@@ -4,7 +4,12 @@ import { Markdown } from "./markdown";
 import type { ChatMessage, PublicSource } from "@/lib/types";
 
 type Message = ChatMessage & { sources?: PublicSource[]; error?: string };
-const suggestions = ["What has Felix worked on?", "Tell me about his open-source contributions.", "How does his RAG project work?", "How has he used XGBoost?"];
+const suggestions = [
+  { label: "Experience", question: "What has Felix worked on?" },
+  { label: "Projects", question: "Tell me about the projects Felix has built." },
+  { label: "Open source", question: "Tell me about his open-source contributions." },
+  { label: "Python & ML", question: "How has Felix used Python and machine learning?" },
+];
 
 export function Chat({ chatReady, questionLimit, historyLimit }: { chatReady: boolean; questionLimit: number; historyLimit: number }) {
   const [messages, setMessages] = useState<Message[]>([]);
@@ -59,17 +64,12 @@ export function Chat({ chatReady, questionLimit, historyLimit }: { chatReady: bo
     } finally { setBusy(false); abort.current = null; }
   }
 
-  return <section className="chat-panel" id="ask" aria-label="Portfolio assistant">
-    <div className="chat-heading"><div><span className="tiny-label">ASK THE PORTFOLIO</span><h2>A little more context.</h2></div>
-      <span className="status"><span className="status-dot" />{chatReady ? "AI assistant" : "Search preview"}</span></div>
+  return <section className="chat-panel" data-empty={!messages.length} id="ask" aria-label="Felix's AI assistant">
+    {!!messages.length && <div className="chat-controls"><button disabled={busy} onClick={() => { setMessages([]); setError(""); }}>New conversation <span aria-hidden="true">↗</span></button></div>}
     <div className="conversation" role="log" aria-live="polite" aria-relevant="additions text">
-      {!messages.length && <div className="chat-welcome"><span className="assistant-mark" aria-hidden="true">fj.</span>
-        <h3>What would you like to know?</h3><p>Explore the work, the decisions behind it, and the learning along the way.</p>
-        <div className="suggestions">{suggestions.map((question) => <button key={question} onClick={() => ask(question)}>{question}<span aria-hidden="true">↗</span></button>)}</div>
-        <p className="welcome-note">{chatReady ? "Answers draw on curated notes and link to their sources." : "Browse matching notes while the AI connection is being prepared."}</p>
-      </div>}
+      <div className="chat-welcome"><h1>I’m Felix’s AI assistant<span className="accent">.</span></h1><p>What would you like to know about Felix?</p></div>
       {messages.map((message, i) => <div className={`message ${message.role}`} key={i}>
-        <span className="message-label">{message.role === "user" ? "YOU" : "PORTFOLIO ASSISTANT"}</span>
+        <span className="message-label">{message.role === "user" ? "You" : "Assistant"}</span>
         {message.content ? <Markdown text={message.content} sources={message.sources} /> : !message.error && <span className="thinking">Looking through the notes<span>…</span></span>}
         {!!message.sources?.length && <details className="sources"><summary>Read the sources <span>{new Set(message.sources.map((s) => s.id)).size}</span></summary>
           {message.sources.map((source, number) => <a className="source-link" href={`/sources/${source.id}`} key={`${source.id}-${number}`} target="_blank" rel="noopener noreferrer"><span>S{number + 1}</span><div><strong>{source.title}</strong><small>{source.section}</small></div><span aria-hidden="true">↗</span></a>)}
@@ -80,12 +80,12 @@ export function Chat({ chatReady, questionLimit, historyLimit }: { chatReady: bo
     {error && <div className="chat-error" role="alert">{error}</div>}
     <form className="composer" onSubmit={(e) => { e.preventDefault(); ask(input); }}>
       <label className="sr-only" htmlFor="question">Ask about Felix's work</label>
-      <textarea id="question" rows={2} maxLength={questionLimit} value={input} onChange={(e) => setInput(e.target.value)} placeholder="Ask about a project, skill, or experience…" disabled={busy}
-        onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); ask(input); } }} />
-      <div className="composer-bottom"><span>{busy ? "Reading and responding" : "Follow-up questions welcome"}</span>{busy
+      <textarea id="question" rows={2} maxLength={questionLimit} value={input} onChange={(e) => setInput(e.target.value)} placeholder="Ask about Felix’s work, projects, or skills…" disabled={busy}
+        onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) { e.preventDefault(); ask(input); } }} />
+      <div className="composer-bottom"><span>{busy ? "Reading the notes…" : chatReady ? "Answers with sources · Follow-ups welcome" : "Search preview · Browse the source notes"}</span>{busy
         ? <button type="button" className="send" onClick={() => abort.current?.abort()}>Stop</button>
-        : <button className="send" type="submit" disabled={!input.trim()}>{chatReady ? "Ask" : "Search"}<span aria-hidden="true">↑</span></button>}</div>
+        : <button className="send" type="submit" disabled={!input.trim()} aria-label={chatReady ? "Send message" : "Search notes"}><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg></button>}</div>
     </form>
-    <div className="chat-footnote"><span>Grounded in project & learning notes.</span>{!!messages.length && <button disabled={busy} onClick={() => { setMessages([]); setError(""); }}>Clear conversation</button>}</div>
+    {!messages.length && <div className="suggestions" aria-label="Suggested questions">{suggestions.map(({ label, question }) => <button key={label} onClick={() => ask(question)}>{label}<span aria-hidden="true">↗</span></button>)}</div>}
   </section>;
 }
