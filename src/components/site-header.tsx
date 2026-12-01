@@ -9,8 +9,10 @@ export function SiteHeader() {
     <header className="site-header">
       <div className="header-left">
         <a className="brand" href="/" aria-label="Felix John home">
-          <svg className="brand-symbol" viewBox="0 0 28 28" fill="none" aria-hidden="true">
-            <path d="M4 18V4H18M10 24H24V10" stroke="currentColor" strokeWidth="3.5" />
+          <svg className="brand-symbol" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+            <path d="m20 3 15 9v17l-15 9-15-9V12L20 3Z" stroke="currentColor" strokeWidth="2.3" strokeLinejoin="round" />
+            <path d="m20 3-5 17 20-8-15 26-5-18-10 9" stroke="currentColor" strokeWidth="2.3" strokeLinejoin="round" />
+            <path d="m20 3 15 9-20 8 5-17Z" fill="currentColor" fillOpacity=".15" />
           </svg>
           <span>Felix John</span>
         </a>
