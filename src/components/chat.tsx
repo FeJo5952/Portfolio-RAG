@@ -85,9 +85,8 @@ export function Chat() {
     </button></div>}
     <div className="conversation" role="log" aria-live="polite" aria-relevant="additions text">
       <div className="chat-welcome">
-        <p className="assistant-kicker">Felix John · Personal portfolio</p>
-        <h1>Hi, I’m Facet<span className="accent">.</span></h1>
-        <p>I’m Felix’s personal AI assistant. Ask me about his work, projects, learning, or interests to get to know him better.</p>
+        <h1>Hi, I’m your assistant<span className="accent">.</span></h1>
+        <p>Felix’s personal AI assistant · Ask me about his work, projects, and interests.</p>
       </div>
       {messages.map((message, i) => <div className={`message ${message.role}`} key={i}>
         <span className="message-label">{message.role === "user" ? "You" : "Assistant"}</span>
