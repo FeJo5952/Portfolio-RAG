@@ -22,8 +22,9 @@ export default function About() {
   return (
     <main className="about-page">
       <section className="about-intro" aria-labelledby="about-title">
-        <div>
+        <div className="about-name-row">
           <h1 id="about-title">Felix John<span className="accent">.</span></h1>
+          <a className="resume-link" href="https://drive.google.com/file/d/1tu847yYp_X7SnOcKzrN2p5CG7xVhMFw7/view?usp=drive_link" target="_blank" rel="noopener noreferrer" title="Open my résumé in Google Drive to view or download it">Download résumé <span aria-hidden="true">↗</span></a>
         </div>
         <div className="about-intro-copy">
           <p>My background is in economics. Over time, my work and interests have moved toward software, data analysis, machine learning, and AI applications.</p>
@@ -35,9 +36,11 @@ export default function About() {
       <section className="about-section" aria-labelledby="background-title">
         <div className="section-heading"><p className="eyebrow">01 / Background</p><h2 id="background-title">Economics, then data science.</h2></div>
         <div className="section-body">
+          <h3 className="content-heading">Education &amp; background</h3>
           <p>I completed a BA Economics (Honours) at Christ University, Bengaluru, from 2021 to 2024. Before that, I studied Physics, Chemistry, Mathematics, and Computer Science at Sainik School Kazhakootam.</p>
           <p>I’m currently pursuing the IIT Madras Diploma in Data Science, expected to finish around May 2027. Relevant coursework includes mathematics, statistics, business data management, machine learning foundations, techniques, and practice.</p>
-          <p>My economics degree gave me a foundation in economic analysis. The public notes do not list a verified transcript of specific Christ University course titles.</p>
+          <p>My economics degree gave me a foundation in economic analysis.</p>
+          <h3 className="content-heading">Beyond study</h3>
           <p>I’m 22 and based in Bengaluru. Outside work and study, I play football and sometimes guitar.</p>
           <p>Alongside formal study, I build projects and contribute to open source. This portfolio brings together those projects and selected learning notes, with the evidence and limitations available to read.</p>
         </div>
@@ -62,7 +65,6 @@ export default function About() {
           {projects.map((project, i) => <article className="project" key={project.file}>
             <div className="project-topline"><span className="project-number">0{i + 1}</span><span className="tiny-label">{project.category}</span></div>
             <h3><a href={project.url} target="_blank" rel="noopener noreferrer">{project.title}<span className="project-arrow" aria-hidden="true"> ↗</span></a></h3><p>{project.description}</p>
-            {i === 0 && <a className="text-link related-repo" href="https://github.com/FeJo5952/personal-rag-knowledge-base" target="_blank" rel="noopener noreferrer">Local RAG repository <span aria-hidden="true">↗</span></a>}
             <div className="tags">{project.tags.map((tag) => <span key={tag}>{tag}</span>)}</div>
           </article>)}
         </div>
@@ -70,8 +72,7 @@ export default function About() {
       <section className="about-section" aria-labelledby="contributions-title">
         <div className="section-heading"><p className="eyebrow">04 / Open source</p><h2 id="contributions-title">Working in an existing codebase.</h2></div>
         <div className="section-body">
-          <p>I contributed two merged changes to the Python <strong>icalendar</strong> library: a typed, case-insensitive enum lookup and a fix for enum members that failed to round-trip through pickle.</p>
-          <p>The work included reproducing behavior, checking history, writing regression tests, working with type hints, and responding to maintainer feedback. The contribution notes also document the use of AI assistance.</p>
+          <p>I contributed two merged changes to the Python <strong>icalendar</strong> library, improving enum lookup and fixing a serialization bug. Both changes include tests and documentation.</p>
           <div className="contribution-grid">
             <article className="project">
               <span className="tiny-label">Python icalendar · Merged</span>

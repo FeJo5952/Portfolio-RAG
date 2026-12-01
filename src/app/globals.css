@@ -141,6 +141,10 @@ a:focus-visible, button:focus-visible, textarea:focus-visible, summary:focus-vis
 .about-intro { display: flex; flex-direction: column; gap: 8px; align-items: stretch; padding: 0 0 40px; }
 .about-divider { border: 0; border-top: 1px solid var(--line); margin: 0 0 40px; }
 .about-intro h1 { font-size: clamp(48px, 5vw, 72px); letter-spacing: -3px; font-weight: 500; line-height: 1.15; margin: 0 0 20px; }
+.about-name-row { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px 28px; margin-bottom: 20px; }
+.about-name-row h1 { margin-bottom: 0; }
+.resume-link { display: inline-flex; align-items: center; gap: 14px; padding: 10px 16px; border: 1px solid var(--accent); border-radius: 8px; color: var(--accent); font-size: 14px; font-weight: 550; text-decoration: none; }
+.resume-link:hover { background: var(--soft); }
 .about-intro-copy { padding-bottom: 4px; }
 .about-intro-copy p, .section-body p { margin: 0 0 20px; font-size: 15px; color: #626b70; line-height: 1.9; }
 .text-link { display: inline-flex; align-items: center; gap: 15px; font-size: 13px; color: var(--accent); text-decoration: none; }
@@ -151,6 +155,8 @@ a:focus-visible, button:focus-visible, textarea:focus-visible, summary:focus-vis
 .section-heading .eyebrow { margin: 0 0 15px; }
 .section-heading h2 { font-weight: 550; font-size: 27px; line-height: 1.35; letter-spacing: -.65px; margin: 0; }
 .section-body { min-width: 0; border: 2px solid var(--accent); border-radius: 16px; background: var(--surface); padding: 28px; }
+.content-heading { font-size: 20px; font-weight: 550; line-height: 1.4; margin: 0 0 18px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+.section-body p + .content-heading { margin-top: 28px; }
 .section-body > p:first-child, .about-intro-copy > p:first-child { text-indent: 0; }
 .section-body p:last-child { margin-bottom: 0; }
 .experience-entry + .experience-entry { border-top: 1px solid var(--line); margin-top: 32px; padding-top: 30px; }
@@ -162,9 +168,9 @@ a:focus-visible, button:focus-visible, textarea:focus-visible, summary:focus-vis
 .project + .project { border-top: 1px solid var(--line); margin-top: 28px; padding-top: 28px; }
 .project h3 a { text-decoration: none; }
 .project h3 a:hover { color: var(--accent); text-decoration: underline; }
-.related-repo { margin-bottom: 18px; }
 .contribution-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
-.contribution-grid .project + .project { border-top: 0; margin-top: 0; padding-top: 0; }
+.contribution-grid .project { border: 1px solid var(--accent); border-radius: 10px; padding: 18px; }
+.contribution-grid .project + .project { margin-top: 0; }
 .contribution-grid h3 { margin-top: 12px; }
 .project-topline { display: flex; gap: 14px; align-items: center; margin-bottom: 12px; }
 .project-number { font-size: 11px; color: #919a9e; }
@@ -263,7 +269,6 @@ a:focus-visible, button:focus-visible, textarea:focus-visible, summary:focus-vis
   .about-section .section-heading { padding-top: 0; }
   .section-body { padding: 22px; }
   .contribution-grid { grid-template-columns: 1fr; }
-  .contribution-grid .project + .project { border-top: 1px solid var(--line); padding-top: 22px; }
   .entry-heading { flex-wrap: wrap; gap: 6px 16px; }
   .section-heading h2 { max-width: 100%; font-size: 25px; }
   .section-heading .eyebrow { margin-bottom: 10px; }
