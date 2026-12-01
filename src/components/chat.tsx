@@ -85,7 +85,7 @@ export function Chat() {
     </button></div>}
     <div className="conversation" role="log" aria-live="polite" aria-relevant="additions text">
       <div className="chat-welcome">
-        <h1>Hi, I’m your assistant<span className="accent">.</span></h1>
+        <h1>Hi, I’m Ari<span className="accent">.</span></h1>
         <p>Felix’s personal AI assistant · Ask me about his work, projects, and interests.</p>
       </div>
       {messages.map((message, i) => <div className={`message ${message.role}`} key={i}>
@@ -100,7 +100,7 @@ export function Chat() {
     {error && <div className="chat-error" role="alert">{error}</div>}
     <form className="composer" onSubmit={(e) => { e.preventDefault(); ask(input); }}>
       <label className="sr-only" htmlFor="question">Ask about Felix's work</label>
-      <textarea id="question" rows={2} maxLength={questionLimit} value={input} onChange={(e) => setInput(e.target.value)} placeholder="Ask about Felix’s work, projects, or skills…" disabled={busy || dictating}
+      <textarea id="question" rows={2} maxLength={questionLimit} value={input} onChange={(e) => setInput(e.target.value)} placeholder="Try “What inspired his football dashboard?” — or just say hello." disabled={busy || dictating}
         onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) { e.preventDefault(); ask(input); } }} />
       <div className="composer-bottom"><span role="status">{voiceStatus || (busy ? "Reading the notes…" : chatReady ? "Answers with sources · Follow-ups welcome" : "Search preview · Browse the source notes")}</span><div className="composer-actions">
         {chatReady && <Dictation disabled={busy} onTranscript={(text) => { setInput((current) => `${current}${current.trim() ? " " : ""}${text}`.slice(0, questionLimit)); setError(""); }}

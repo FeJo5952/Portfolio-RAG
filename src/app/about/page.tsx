@@ -4,13 +4,15 @@ export const metadata: Metadata = { title: "About — Felix John" };
 const projects = [
   {
     file: "Projects/Portfolio RAG.md", category: "Retrieval & language models",
+    url: "https://github.com/FeJo5952/Portfolio-RAG",
     title: "Personal and portfolio RAG assistants",
     description: "Two source-grounded assistants: a local question-answering system over my Obsidian vault, and this public recruiter-facing portfolio. The local app combines semantic search, BM25, a PostgreSQL catalog, and Streamlit; the portfolio uses a versioned in-memory hybrid index.",
     tags: ["Python", "Next.js", "Ollama", "ChromaDB", "BM25"],
   },
   {
     file: "Projects/Premier League Elo.md", category: "Data analysis & visualization",
-    title: "My first Python project: Premier League Elo",
+    url: "https://github.com/FeJo5952/Premier-League_Elo-Ratings",
+    title: "Premier League Elo analysis",
     description: "My first substantial Python project. It combines football data analysis with a team rating system and interactive dashboard. Working through match data and presenting the results helped me get comfortable with Python and sparked my interest in data analysis.",
     tags: ["pandas", "Plotly", "Streamlit"],
   },
@@ -19,7 +21,7 @@ const projects = [
 export default function About() {
   return (
     <main className="about-page">
-      <section className="about-intro" aria-labelledby="about-title">
+      <section className="about-intro about-card" aria-labelledby="about-title">
         <div>
           <p className="eyebrow">About</p>
           <h1 id="about-title">Felix John<span className="accent">.</span></h1>
@@ -31,7 +33,7 @@ export default function About() {
           <a className="text-link" href="https://github.com/FeJo5952" target="_blank" rel="noopener noreferrer">Find me on GitHub <span aria-hidden="true">↗</span></a>
         </div>
       </section>
-      <section className="about-section" aria-labelledby="background-title">
+      <section className="about-section about-card" aria-labelledby="background-title">
         <div className="section-heading"><p className="eyebrow">01 / Background</p><h2 id="background-title">Economics, then data science.</h2></div>
         <div className="section-body">
           <p>I completed a BA Economics (Honours) at Christ University, Bengaluru, from 2021 to 2024. Before that, I studied Physics, Chemistry, Mathematics, and Computer Science at Sainik School Kazhakootam.</p>
@@ -41,7 +43,7 @@ export default function About() {
           <p>Alongside formal study, I build projects and contribute to open source. This portfolio brings together those projects and selected learning notes, with the evidence and limitations available to read.</p>
         </div>
       </section>
-      <section className="about-section" aria-labelledby="experience-title">
+      <section className="about-section about-card" aria-labelledby="experience-title">
         <div className="section-heading"><p className="eyebrow">02 / Experience</p><h2 id="experience-title">From analysis to implementation.</h2></div>
         <div className="section-body experience-list">
           <div className="experience-entry">
@@ -55,25 +57,39 @@ export default function About() {
           </div>
         </div>
       </section>
-      <section className="about-section work-section" id="work" aria-labelledby="work-title">
+      <section className="about-section about-card work-section" id="work" aria-labelledby="work-title">
         <div className="section-heading"><p className="eyebrow">03 / Selected work</p><h2 id="work-title">A few things I’ve built.</h2></div>
         <div className="section-body project-list">
           {projects.map((project, i) => <article className="project" key={project.file}>
-            <div className="project-topline"><span className="project-number">0{i + 1}</span><span className="tiny-label">{project.category}</span><span className="project-arrow" aria-hidden="true">↗</span></div>
-            <h3>{project.title}</h3><p>{project.description}</p>
+            <div className="project-topline"><span className="project-number">0{i + 1}</span><span className="tiny-label">{project.category}</span></div>
+            <h3><a href={project.url} target="_blank" rel="noopener noreferrer">{project.title}<span className="project-arrow" aria-hidden="true"> ↗</span></a></h3><p>{project.description}</p>
+            {i === 0 && <a className="text-link related-repo" href="https://github.com/FeJo5952/personal-rag-knowledge-base" target="_blank" rel="noopener noreferrer">Local RAG repository <span aria-hidden="true">↗</span></a>}
             <div className="tags">{project.tags.map((tag) => <span key={tag}>{tag}</span>)}</div>
           </article>)}
         </div>
       </section>
-      <section className="about-section" aria-labelledby="contributions-title">
+      <section className="about-section about-card" aria-labelledby="contributions-title">
         <div className="section-heading"><p className="eyebrow">04 / Open source</p><h2 id="contributions-title">Working in an existing codebase.</h2></div>
         <div className="section-body">
           <p>I contributed two merged changes to the Python <strong>icalendar</strong> library: a typed, case-insensitive enum lookup and a fix for enum members that failed to round-trip through pickle.</p>
           <p>The work included reproducing behavior, checking history, writing regression tests, working with type hints, and responding to maintainer feedback. The contribution notes also document the use of AI assistance.</p>
-          <div className="contribution-links"><a href="https://github.com/collective/icalendar/pull/1933" target="_blank" rel="noopener noreferrer">PR #1933 <span aria-hidden="true">↗</span></a><a href="https://github.com/collective/icalendar/pull/1961" target="_blank" rel="noopener noreferrer">PR #1961 <span aria-hidden="true">↗</span></a></div>
+          <div className="contribution-grid">
+            <article className="project">
+              <span className="tiny-label">Python icalendar · Merged</span>
+              <h3><a href="https://github.com/collective/icalendar/pull/1933" target="_blank" rel="noopener noreferrer">PR #1933 <span className="project-arrow" aria-hidden="true">↗</span></a></h3>
+              <p>I added a case-insensitive enum lookup with a configurable default, type hints, tests, and documentation.</p>
+              <a className="text-link" href="https://github.com/collective/icalendar/issues/1921" target="_blank" rel="noopener noreferrer">Issue #1921 <span aria-hidden="true">↗</span></a>
+            </article>
+            <article className="project">
+              <span className="tiny-label">Python icalendar · Merged</span>
+              <h3><a href="https://github.com/collective/icalendar/pull/1961" target="_blank" rel="noopener noreferrer">PR #1961 <span className="project-arrow" aria-hidden="true">↗</span></a></h3>
+              <p>I fixed enum members failing to round-trip through pickle when their names differed from their values, and added regression tests.</p>
+              <a className="text-link" href="https://github.com/collective/icalendar/issues/1960" target="_blank" rel="noopener noreferrer">Issue #1960 <span aria-hidden="true">↗</span></a>
+            </article>
+          </div>
         </div>
       </section>
-      <section className="about-section" aria-labelledby="tools-title">
+      <section className="about-section about-card" aria-labelledby="tools-title">
         <div className="section-heading"><p className="eyebrow">05 / Tools & interests</p><h2 id="tools-title">What I work with.</h2></div>
         <div className="section-body">
           <p>These tools appear across my work, projects, and coursework. My experience varies by topic, and I’m continuing to deepen it.</p>
