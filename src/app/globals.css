@@ -75,8 +75,7 @@ a:focus-visible, button:focus-visible, textarea:focus-visible, summary:focus-vis
 .home-page { max-width: 900px; margin: 0 auto; padding: 0 26px; height: calc(100dvh - var(--header-height)); min-height: 460px; }
 .chat-panel { display: flex; flex-direction: column; height: 100%; min-height: 0; padding: 20px 0 28px; }
 .chat-panel[data-empty="true"] { justify-content: center; padding-bottom: 100px; }
-.chat-controls { display: flex; justify-content: flex-end; min-height: 30px; margin: 0 8px; flex: none; }
-.chat-controls button { border: 0; background: none; color: var(--muted); font-size: 12px; padding: 2px 0; }
+.chat-controls { display: flex; justify-content: flex-end; min-height: 38px; margin: 0 8px; flex: none; }
 .chat-controls button:hover { color: var(--accent); }
 .chat-controls button span { margin-left: 7px; }
 .conversation { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 22px 10px 14px; scrollbar-width: thin; scrollbar-color: #cdd1d1 transparent; }
@@ -111,6 +110,30 @@ a:focus-visible, button:focus-visible, textarea:focus-visible, summary:focus-vis
 .composer textarea::placeholder { color: #858b8f; }
 .composer-bottom { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 8px; }
 .composer-bottom > span { font-size: 11px; color: var(--muted); }
+.composer-actions { display: flex; gap: 9px; align-items: center; flex: none; }
+.icon-button { position: relative; border: 0; background: transparent; color: var(--accent); width: 38px; height: 38px; padding: 9px; border-radius: 10px; display: inline-flex; align-items: center; justify-content: center; }
+.icon-button svg { width: 21px; height: 21px; flex: none; }
+.icon-button:hover:not(:disabled), .icon-button:focus-visible { background: #e5eae9; }
+.icon-button.is-recording { background: #efe0dc; color: #914c43; }
+.icon-tooltip { position: absolute; top: calc(100% + 7px); right: 0; background: var(--ink); color: var(--surface); border-radius: 6px; padding: 4px 9px; font-size: 12px; white-space: nowrap; opacity: 0; pointer-events: none; z-index: 5; }
+.icon-button:hover .icon-tooltip, .icon-button:focus-visible .icon-tooltip { opacity: 1; transition: opacity .15s .4s; }
+.chat-panel { position: relative; z-index: 1; }
+.ambient-edges { position: fixed; inset: var(--header-height) 0 0; overflow: hidden; pointer-events: none; z-index: 0; }
+.ambient-edges::before, .ambient-edges::after { content: ""; position: absolute; width: 360px; height: 600px; top: 50%; transform: translateY(-50%); opacity: .4; }
+.ambient-edges::before { left: -170px; background: radial-gradient(ellipse, #dce7ec 0%, transparent 68%); }
+.ambient-edges::after { right: -170px; background: radial-gradient(ellipse, #dfe7db 0%, transparent 68%); }
+.edge-signal { position: absolute; display: grid; grid-template-columns: repeat(3, 10px); gap: 27px 24px; top: 29%; }
+.edge-signal-left { left: 4%; transform: rotate(-7deg); }
+.edge-signal-right { right: 4%; top: 47%; transform: rotate(7deg); }
+.edge-signal span { width: 9px; height: 9px; border: 1px solid #90acbc; border-radius: 2px; opacity: .2; animation: edge-flicker 8s steps(1, end) infinite; }
+.edge-signal span:nth-child(3n) { border-color: #8d9f83; animation-delay: -2.8s; }
+.edge-signal span:nth-child(4n) { background: #b6cbd6; border: 0; animation-delay: -5.5s; }
+.edge-signal span:nth-child(5n) { visibility: hidden; }
+.edge-signal span:nth-child(7n) { animation-duration: 11s; animation-delay: -7s; }
+.edge-signal-right span { animation-delay: -4s; }
+.edge-signal-right span:nth-child(3n) { animation-delay: -6.5s; }
+@keyframes edge-flicker { 0%, 100% { opacity: .12; } 25% { opacity: .46; } 60% { opacity: .22; } 80% { opacity: .56; } }
+@media (max-width: 1100px) { .edge-signal { display: none; } .ambient-edges::before, .ambient-edges::after { opacity: .22; } }
 .send { border: 0; min-width: 37px; height: 37px; padding: 8px 10px; display: flex; align-items: center; justify-content: center; border-radius: 10px; background: var(--accent); color: #fff; font-size: 12px; }
 .send:hover:not(:disabled) { background: var(--accent-hover); }
 .send svg { width: 21px; height: 21px; }

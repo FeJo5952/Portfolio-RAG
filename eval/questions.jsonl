@@ -1,4 +1,7 @@
 {"question":"Give me a short overview of Felix's background.","sources":["Profile/About Felix.md"],"type":"profile","required_facts":["economics background","transition toward software data and ML"]}
+{"question":"What are Felix's personal goals?","sources":["Profile/About Felix.md","Profile/Education and skills.md"],"type":"profile-goals","required_facts":["documented professional development goals","advanced Python and backend engineering","deeper ML/AI engineering","private non-professional plans not recorded"]}
+{"question":"What are Felix's interests?","sources":["Profile/About Felix.md"],"type":"profile-interests","required_facts":["building useful products","applied ML and retrieval applications","statistics football analytics and open-source Python"]}
+{"question":"What skills does Felix want to develop?","sources":["Profile/Education and skills.md"],"type":"profile-goals","required_facts":["advanced Python","backend engineering","real-time API communication","ML/AI engineering"]}
 {"question":"Has Felix completed the IIT Madras diploma?","sources":["Profile/Education and skills.md"],"type":"qualification","required_facts":["ongoing","no final completion date established"]}
 {"question":"What did he study at Christ University?","sources":["Profile/About Felix.md"],"type":"education","required_facts":["BA Economics Honours","2021-2024"]}
 {"question":"Which tools does Felix use for data analysis?","sources":["Profile/Education and skills.md"],"type":"skills","required_facts":["Python","SQL","varying depth across tools"]}

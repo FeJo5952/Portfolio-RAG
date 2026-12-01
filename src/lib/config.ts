@@ -18,6 +18,7 @@ export const config = {
   groqKey: process.env.GROQ_API_KEY || "",
   groqUrl: process.env.GROQ_BASE_URL || "https://api.groq.com/openai/v1",
   chatModel: process.env.CHAT_MODEL || "openai/gpt-oss-120b",
+  transcriptionModel: process.env.TRANSCRIPTION_MODEL || "whisper-large-v3-turbo",
   reasoningEffort: process.env.CHAT_REASONING_EFFORT || "low",
   geminiKey: process.env.GEMINI_API_KEY || "",
   geminiUrl: process.env.GEMINI_BASE_URL || "https://generativelanguage.googleapis.com/v1beta",

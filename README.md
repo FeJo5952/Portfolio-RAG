@@ -15,6 +15,10 @@ npm run dev
 
 Review `knowledge/` before enabling generated chat. Set `CHAT_ENABLED=true` in `.env` and restart the server when ready. With `CHAT_ENABLED=false`, the application clearly provides keyword search and source reading only. This is useful for reviewing the content without generating answers.
 
+Voice input uses the same server-side Groq key with `TRANSCRIPTION_MODEL=whisper-large-v3-turbo` (the default). Press the microphone, allow access, speak, then stop. The transcript appears in the composer for review before Send. Recording stops at one minute; uploads are capped at 3 MB. Audio is sent to Groq for transcription, is not saved by this application, and consumes the speech model's allowance separately from chat. HTTPS or localhost and a browser supporting microphone recording are required. Typing remains available if permission, browser support, or quotas prevent dictation.
+
+Home includes subtle decorative edge flickers; the reduced-motion preference disables animation. The header and browser tab use the original Facet emblem (option E, selected by Felix). The six SVG design directions remain available at `/emblem-options.svg` as a reference.
+
 Without API keys, `npm run index:build -- --keyword-only` builds an explicit keyword-only preview. It does not produce semantic embeddings or claim to be hybrid search.
 
 ## Files and data

@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { Markdown } from "./markdown";
+import { Dictation } from "./dictation";
 import type { ChatMessage, PublicSource } from "@/lib/types";
 
 type Message = ChatMessage & { sources?: PublicSource[]; error?: string };
@@ -16,13 +17,15 @@ export function Chat({ chatReady, questionLimit, historyLimit }: { chatReady: bo
   const [input, setInput] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
+  const [dictating, setDictating] = useState(false);
+  const [voiceStatus, setVoiceStatus] = useState("");
   const abort = useRef<AbortController | null>(null);
   const bottom = useRef<HTMLDivElement | null>(null);
   useEffect(() => { if (messages.length) bottom.current?.scrollIntoView({ behavior: "smooth", block: "nearest" }); }, [messages]);
   useEffect(() => () => abort.current?.abort(), []);
 
   async function ask(question: string) {
-    if (busy || !question.trim()) return;
+    if (busy || dictating || !question.trim()) return;
     const conversation = [...messages.filter((m) => !!m.content && !m.error).map(({ role, content }) => ({ role, content })).slice(-historyLimit),
       { role: "user" as const, content: question.trim() }];
     setMessages((current) => [...current, { role: "user", content: question.trim() }, { role: "assistant", content: "" }]);
@@ -65,7 +68,10 @@ export function Chat({ chatReady, questionLimit, historyLimit }: { chatReady: bo
   }
 
   return <section className="chat-panel" data-empty={!messages.length} id="ask" aria-label="Felix's AI assistant">
-    {!!messages.length && <div className="chat-controls"><button disabled={busy} onClick={() => { setMessages([]); setError(""); }}>New conversation <span aria-hidden="true">↗</span></button></div>}
+    {!!messages.length && <div className="chat-controls"><button className="icon-button new-chat" aria-label="New chat" title="New chat" disabled={busy || dictating} onClick={() => { setMessages([]); setInput(""); setError(""); }}>
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4H5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-7M15.5 3.5a2.12 2.12 0 0 1 3 3L11 14l-4 1 1-4 7.5-7.5Z" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg>
+      <span className="icon-tooltip" aria-hidden="true">New chat</span>
+    </button></div>}
     <div className="conversation" role="log" aria-live="polite" aria-relevant="additions text">
       <div className="chat-welcome"><h1>I’m Felix’s AI assistant<span className="accent">.</span></h1><p>What would you like to know about Felix?</p></div>
       {messages.map((message, i) => <div className={`message ${message.role}`} key={i}>
@@ -80,12 +86,15 @@ export function Chat({ chatReady, questionLimit, historyLimit }: { chatReady: bo
     {error && <div className="chat-error" role="alert">{error}</div>}
     <form className="composer" onSubmit={(e) => { e.preventDefault(); ask(input); }}>
       <label className="sr-only" htmlFor="question">Ask about Felix's work</label>
-      <textarea id="question" rows={2} maxLength={questionLimit} value={input} onChange={(e) => setInput(e.target.value)} placeholder="Ask about Felix’s work, projects, or skills…" disabled={busy}
+      <textarea id="question" rows={2} maxLength={questionLimit} value={input} onChange={(e) => setInput(e.target.value)} placeholder="Ask about Felix’s work, projects, or skills…" disabled={busy || dictating}
         onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) { e.preventDefault(); ask(input); } }} />
-      <div className="composer-bottom"><span>{busy ? "Reading the notes…" : chatReady ? "Answers with sources · Follow-ups welcome" : "Search preview · Browse the source notes"}</span>{busy
+      <div className="composer-bottom"><span role="status">{voiceStatus || (busy ? "Reading the notes…" : chatReady ? "Answers with sources · Follow-ups welcome" : "Search preview · Browse the source notes")}</span><div className="composer-actions">
+        {chatReady && <Dictation disabled={busy} onTranscript={(text) => { setInput((current) => `${current}${current.trim() ? " " : ""}${text}`.slice(0, questionLimit)); setError(""); }}
+          onStatus={(status, active) => { setVoiceStatus(status); setDictating(active); }} onError={setError} />}
+        {busy
         ? <button type="button" className="send" onClick={() => abort.current?.abort()}>Stop</button>
-        : <button className="send" type="submit" disabled={!input.trim()} aria-label={chatReady ? "Send message" : "Search notes"}><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg></button>}</div>
+        : <button className="send" type="submit" disabled={!input.trim() || dictating} aria-label={chatReady ? "Send message" : "Search notes"}><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg></button>}</div></div>
     </form>
-    {!messages.length && <div className="suggestions" aria-label="Suggested questions">{suggestions.map(({ label, question }) => <button key={label} onClick={() => ask(question)}>{label}<span aria-hidden="true">↗</span></button>)}</div>}
+    {!messages.length && <div className="suggestions" aria-label="Suggested questions">{suggestions.map(({ label, question }) => <button key={label} disabled={busy || dictating} onClick={() => ask(question)}>{label}<span aria-hidden="true">↗</span></button>)}</div>}
   </section>;
 }
