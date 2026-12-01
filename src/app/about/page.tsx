@@ -1,8 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { loadIndex } from "@/lib/index-store";
-
-export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "About — Felix John" };
 
 const projects = [
@@ -21,11 +17,6 @@ const projects = [
 ];
 
 export default function About() {
-  const sources = loadIndex().sources;
-  const sourceLink = (file: string) => {
-    const source = sources.find((item) => item.path === file);
-    return source ? `/sources/${source.id}` : "/sources";
-  };
   return (
     <main className="about-page">
       <section className="about-intro" aria-labelledby="about-title">
@@ -48,7 +39,6 @@ export default function About() {
           <p>My economics degree gave me a foundation in economic analysis. The public notes do not list a verified transcript of specific Christ University course titles.</p>
           <p>I’m 22 and based in Bengaluru. Outside work and study, I play football and sometimes guitar.</p>
           <p>Alongside formal study, I build projects and contribute to open source. This portfolio brings together those projects and selected learning notes, with the evidence and limitations available to read.</p>
-          <Link className="text-link" href={sourceLink("Profile/Education and skills.md")}>Education and skills <span aria-hidden="true">↗</span></Link>
         </div>
       </section>
       <section className="about-section" aria-labelledby="experience-title">
@@ -58,23 +48,21 @@ export default function About() {
             <div className="entry-heading"><h3>Parentof</h3><span>Data Analyst</span></div>
             <p>My work grew from analysis, Excel, and Python scripts into ML pipelines, API services, and cloud deployment. The experience includes FastAPI and GCP Cloud Run / Cloud Build service work.</p>
             <p>I also worked on an XGBoost recommendation system that was deployed and qualitatively evaluated against coaches’ expectations.</p>
-            <Link className="text-link" href={sourceLink("Experience/Parentof.md")}>Read the experience summary <span aria-hidden="true">↗</span></Link>
           </div>
           <div className="experience-entry">
             <div className="entry-heading"><h3>Deloitte</h3><span>Analyst</span></div>
           <p>I evaluated the impact of CSR projects through Excel and data analysis: where funding had gone, which areas showed success, and whether a project met its aims. I brought the findings together in a final report for the client.</p>
-            <Link className="text-link" href={sourceLink("Experience/Deloitte.md")}>Read the experience summary <span aria-hidden="true">↗</span></Link>
           </div>
         </div>
       </section>
       <section className="about-section work-section" id="work" aria-labelledby="work-title">
         <div className="section-heading"><p className="eyebrow">03 / Selected work</p><h2 id="work-title">A few things I’ve built.</h2></div>
         <div className="section-body project-list">
-          {projects.map((project, i) => <Link className="project" key={project.file} href={sourceLink(project.file)}>
+          {projects.map((project, i) => <article className="project" key={project.file}>
             <div className="project-topline"><span className="project-number">0{i + 1}</span><span className="tiny-label">{project.category}</span><span className="project-arrow" aria-hidden="true">↗</span></div>
             <h3>{project.title}</h3><p>{project.description}</p>
             <div className="tags">{project.tags.map((tag) => <span key={tag}>{tag}</span>)}</div>
-          </Link>)}
+          </article>)}
         </div>
       </section>
       <section className="about-section" aria-labelledby="contributions-title">
@@ -83,7 +71,6 @@ export default function About() {
           <p>I contributed two merged changes to the Python <strong>icalendar</strong> library: a typed, case-insensitive enum lookup and a fix for enum members that failed to round-trip through pickle.</p>
           <p>The work included reproducing behavior, checking history, writing regression tests, working with type hints, and responding to maintainer feedback. The contribution notes also document the use of AI assistance.</p>
           <div className="contribution-links"><a href="https://github.com/collective/icalendar/pull/1933" target="_blank" rel="noopener noreferrer">PR #1933 <span aria-hidden="true">↗</span></a><a href="https://github.com/collective/icalendar/pull/1961" target="_blank" rel="noopener noreferrer">PR #1961 <span aria-hidden="true">↗</span></a></div>
-          <Link className="text-link" href={sourceLink("Contributions/icalendar.md")}>The issues, fixes, and review process <span aria-hidden="true">↗</span></Link>
         </div>
       </section>
       <section className="about-section" aria-labelledby="tools-title">

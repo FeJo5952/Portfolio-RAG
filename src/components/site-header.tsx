@@ -23,8 +23,8 @@ export function SiteHeader() {
         </nav>
       </div>
       <nav className="resource-nav" aria-label="Explore the portfolio">
-        <Link href="/about#work">Selected work <span aria-hidden="true">↗</span></Link>
         <Link href="/sources" aria-current={pathname.startsWith("/sources") ? "page" : undefined}>Notes</Link>
+        <a href="https://github.com/FeJo5952/Portfolio-RAG" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
       </nav>
     </header>
   );

@@ -1,18 +1,18 @@
 ---
-title: Gameplay object detection and tracking
+title: My gameplay object detection experiment
 category: project
 evidence: implemented_project
 updated: 2026-11-30
 ---
 
-# Gameplay object detection and tracking
+# My gameplay object detection experiment
 
-This was an experiment at Parentof to explore object detection in gameplay footage. Felix labelled about 100 images, trained a basic YOLOv8 model, and used OpenCV and DeepSORT for video processing and tracking detections across frames. The workflow produced an annotated video and tracking/summary outputs. It was not deployed.
+At Parentof, I wanted to try computer vision on gameplay footage, so I made a small object-detection experiment. I labelled about 100 images and trained a basic YOLOv8 model. I then used OpenCV and DeepSORT to process video and follow detections across frames. My workflow produced an annotated video and tracking and summary outputs.
 
-Detection identifies bounding boxes and classes in individual frames. Tracking associates detections over time to maintain identities and derive information about an object's presence or movement.
+I did not deploy this experiment. It was an early attempt to understand how detection and tracking can work together, not a production system or a fully validated model.
 
-The repository contains training and inference scripts and trained model artifacts. It is evidence of building a computer-vision workflow, rather than an independently validated production detector.
+Object detection finds objects in a single image and draws a box around each one. Tracking links detections across video frames so the system can follow an object over time.
 
-The saved dataset configuration points both training and validation at the training-image directory. Consequently, metrics from that configuration do not establish performance on unseen images. An independent validation split is needed before quoting generalization results.
+The project files include training and inference scripts and saved model files. The dataset configuration points both training and validation to images from the training folder. Because of that, the recorded metrics do not tell me how well the model works on unseen images. I would need a separate validation set before making a claim about general performance.
 
-Relevant technologies are Python, Ultralytics YOLO, OpenCV, and DeepSORT. The available record does not establish edge deployment, production scale, or a formal comparison with other detectors.
+I used Python, Ultralytics YOLO, OpenCV, and DeepSORT. I have not established edge deployment, production scale, or a formal comparison with other object detectors.

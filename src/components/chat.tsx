@@ -2,7 +2,8 @@
 import { useEffect, useRef, useState } from "react";
 import { Markdown } from "./markdown";
 import { Dictation } from "./dictation";
-import type { ChatMessage, PublicSource } from "@/lib/types";
+type ChatMessage = { role: "user" | "assistant"; content: string };
+type PublicSource = { id: string; title: string; category: string; section: string; excerpt: string };
 
 type Message = ChatMessage & { sources?: PublicSource[]; error?: string };
 const suggestions = [
@@ -12,7 +13,10 @@ const suggestions = [
   { label: "Python & ML", question: "How has Felix used Python and machine learning?" },
 ];
 
-export function Chat({ chatReady, questionLimit, historyLimit }: { chatReady: boolean; questionLimit: number; historyLimit: number }) {
+export function Chat() {
+  const [chatReady, setChatReady] = useState(false);
+  const [questionLimit, setQuestionLimit] = useState(1200);
+  const [historyLimit, setHistoryLimit] = useState(6);
   const [messages, setMessages] = useState<Message[]>([]);
   const [input, setInput] = useState("");
   const [busy, setBusy] = useState(false);
@@ -23,6 +27,13 @@ export function Chat({ chatReady, questionLimit, historyLimit }: { chatReady: bo
   const bottom = useRef<HTMLDivElement | null>(null);
   useEffect(() => { if (messages.length) bottom.current?.scrollIntoView({ behavior: "smooth", block: "nearest" }); }, [messages]);
   useEffect(() => () => abort.current?.abort(), []);
+  useEffect(() => {
+    fetch("/api/status").then((response) => response.json()).then((status: { chat?: boolean; questionLimit?: number; historyLimit?: number }) => {
+      setChatReady(!!status.chat);
+      if (status.questionLimit) setQuestionLimit(status.questionLimit);
+      if (status.historyLimit) setHistoryLimit(status.historyLimit);
+    }).catch(() => setChatReady(false));
+  }, []);
 
   async function ask(question: string) {
     if (busy || dictating || !question.trim()) return;
@@ -73,7 +84,11 @@ export function Chat({ chatReady, questionLimit, historyLimit }: { chatReady: bo
       <span className="icon-tooltip" aria-hidden="true">New chat</span>
     </button></div>}
     <div className="conversation" role="log" aria-live="polite" aria-relevant="additions text">
-      <div className="chat-welcome"><h1>I’m Felix’s AI assistant<span className="accent">.</span></h1><p>What would you like to know about Felix?</p></div>
+      <div className="chat-welcome">
+        <p className="assistant-kicker">Felix John · Personal portfolio</p>
+        <h1>Hi, I’m Facet<span className="accent">.</span></h1>
+        <p>I’m Felix’s personal AI assistant. Ask me about his work, projects, learning, or interests to get to know him better.</p>
+      </div>
       {messages.map((message, i) => <div className={`message ${message.role}`} key={i}>
         <span className="message-label">{message.role === "user" ? "You" : "Assistant"}</span>
         {message.content ? <Markdown text={message.content} sources={message.sources} /> : !message.error && <span className="thinking">Looking through the notes<span>…</span></span>}

@@ -1,16 +1,16 @@
 ---
-title: Business data management and economics concepts
+title: What I learned in business data management
 category: learning
 evidence: learning_summary
 updated: 2026-11-30
 ---
 
-# Business Data Management
+# My Business Data Management notes
 
-Felix's Business Data Management notes connect his economics background with applied business analysis. Topics include opportunity cost, sunk cost, demand and supply, elasticity, and organizational buying.
+I use my Business Data Management notes to connect my economics background with practical business analysis. I studied opportunity cost, sunk cost, demand and supply, elasticity, and organizational buying.
 
-Opportunity cost is the value of the best alternative forgone when choosing an action. Sunk costs have already been incurred and cannot be recovered; they should not by themselves determine a forward-looking choice. Relevant incremental costs and benefits matter to that choice.
+I learned to think of opportunity cost as the value of the best alternative I give up when I choose an action. A sunk cost has already been incurred and cannot be recovered, so I should not let it alone decide what to do next. I should compare the extra costs and benefits of the choices still available.
 
-Demand describes how much buyers are willing and able to purchase at different prices under specified conditions. Supply describes the quantities sellers are willing and able to provide. Elasticity describes responsiveness, such as the percentage change in quantity demanded relative to a percentage change in price.
+I studied demand as the amount buyers are willing and able to purchase at different prices, and supply as the amount sellers are willing and able to provide. Elasticity helps me describe how strongly one quantity responds to a change in another, such as how much demand changes when price changes.
 
-B2B and B2C settings differ in customer structure and buying processes. Organizational purchases may involve several decision-makers, formal requirements, and longer evaluation cycles. These are analytical concepts from learning notes, not a claim of independently leading every corresponding business process.
+B2B and B2C settings have different kinds of customers and buying processes. I learned that an organizational purchase may involve several decision-makers, formal requirements, and a longer evaluation. These are concepts from my study notes; I am not claiming that I independently led every type of business buying process.

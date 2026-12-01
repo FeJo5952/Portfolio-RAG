@@ -1,28 +1,28 @@
 ---
-title: PCA kernel PCA and K means
+title: What I learned about PCA and clustering
 category: learning
 evidence: learning_summary
 updated: 2026-11-30
 ---
 
-# PCA and clustering
+# My notes on PCA and clustering
 
-Felix's ML Foundations and ML Techniques notes include PCA, kernel/dual PCA, and K-means. These are learning topics rather than a claim that every variant was deployed in a project.
+In my ML Foundations and ML Techniques coursework, I studied PCA, kernel and dual PCA, and K-means. I have not deployed every method in a project; these are topics I have learned and practised.
 
 ## Principal Component Analysis
 
-PCA finds orthogonal directions that capture large variance in centered numerical data. Projecting onto a smaller set of those directions can reduce dimensionality. The components are combinations of the original features; PCA does not simply select a few original columns.
+I use PCA to find orthogonal directions that capture large variance in centered numerical data. Keeping fewer directions can reduce the number of dimensions. Each component combines the original features; PCA does not simply select a few original columns.
 
-Using a convention where examples are rows, a matrix with n examples and d features has shape (n, d). Keeping k components produces transformed data of shape (n, k). PCA can be obtained from eigenvectors of the covariance matrix or from an SVD of the centered data.
+When I store examples as rows, data with n examples and d features has shape (n, d). Keeping k components gives transformed data with shape (n, k). I can derive PCA using eigenvectors of the covariance matrix or an SVD of the centered data.
 
-Centering matters, and scaling can matter when feature units differ. Explained variance describes variance captured, not guaranteed predictive usefulness. Fit PCA on training data and apply the fitted transformation to evaluation data.
+I center the data before fitting PCA, and I consider scaling when feature units differ. Explained variance tells me how much variation the components capture; it does not guarantee that they help prediction. I fit PCA on training data and then apply that same fitted transformation to evaluation data.
 
 ## Dual and kernel PCA
 
-Dual PCA works through relationships between examples instead of forming the feature covariance matrix directly. Kernel PCA uses a kernel matrix to represent similarities in an implicit feature space and can represent nonlinear structure. Kernel choice and parameters affect the representation.
+I learned that dual PCA works with relationships between examples instead of forming the feature covariance matrix directly. Kernel PCA uses a matrix of pairwise similarities to represent data in an implicit feature space, which can capture nonlinear structure. The kernel and its settings change the representation I get.
 
 ## K-means
 
-K-means alternates between assigning each point to a nearby centroid and recomputing each centroid as its assigned points' mean. It minimizes within-cluster squared Euclidean distances. The number of clusters k must be chosen, and initialization can affect the solution.
+I understand K-means as a repeated process: assign each point to a nearby centroid, then recompute each centroid as the mean of its assigned points. It minimizes the squared Euclidean distances within clusters. I need to choose the number of clusters, and initialization can change the result.
 
-K-means++ spreads out initial centroids using a distance-weighted selection procedure. Feature scaling matters because squared distance is sensitive to units. Clusters are groupings discovered without class labels; their interpretation requires examination of the data.
+K-means++ helps me spread out the initial centroids using distances when choosing them. I scale features when their units differ because squared distance is sensitive to scale. K-means finds groups without class labels, so I still need to inspect the data to understand what those groups mean.

@@ -1,36 +1,36 @@
 ---
-title: Preprocessing pipelines leakage and evaluation
+title: What I learned about preprocessing and model evaluation
 category: learning
 evidence: learning_summary
 updated: 2026-11-30
 ---
 
-# Preprocessing, pipelines, and evaluation
+# My notes on preprocessing, pipelines, and evaluation
 
-This summary covers concepts used in Felix's scikit-learn coursework and tabular ML projects.
+I use these notes to explain ideas I have practised in scikit-learn coursework and tabular ML projects. A main lesson for me is that a model's evaluation is only useful when I keep the training and evaluation data separate.
 
 ## Training and evaluation
 
-Split features and targets into training and evaluation data before learning preprocessing statistics. Imputation, scaling, feature selection, and target-dependent transformations must learn their state from the appropriate training fold. Leakage occurs when information unavailable at prediction time influences training or model selection.
+I split features and targets into training and evaluation data before I learn preprocessing statistics. I fit imputation, scaling, feature selection, and target-dependent transformations using only the appropriate training fold. I call it leakage when information that would not be available at prediction time influences training or model selection.
 
 ## ColumnTransformer and Pipeline
 
-ColumnTransformer applies different transformations to selected groups of columns, such as numeric imputation and categorical encoding. Pipeline chains preprocessing with an estimator so the same fitted transformations are applied at training and prediction time. During cross-validation, a correctly specified pipeline fits transformations within each training fold.
+I use `ColumnTransformer` to apply different steps to groups of columns, such as filling missing numbers and encoding categories. I use `Pipeline` to connect preprocessing to a model so the same fitted steps are used during training and prediction. With cross-validation, the pipeline fits those steps inside each training fold.
 
 Different models may require different representations. Linear models often benefit from scaled numeric features and one-hot encoding. Tree models may not need numeric scaling, and some boosting libraries can consume explicitly identified categorical features.
 
 ## Missing values and encoding
 
-An imputer estimates replacements such as medians or frequent categories. One-hot encoding creates indicator columns. Target encoding uses target information and requires careful training-fold separation; using the complete target before validation can leak evaluation information.
+I use an imputer to replace missing values with a learned value such as a median or the most common category. One-hot encoding creates indicator columns for categories. Target encoding uses the target values, so I keep it separated by training fold; using all target values before validation can leak information into my evaluation.
 
 ## Classification metrics
 
-Precision measures how many predicted positives are correct. Recall measures how many actual positives are found. F1 combines precision and recall as a harmonic mean. Macro F1 computes F1 per class and averages the class scores equally, which is useful when minority classes matter.
+I use precision to ask how many predicted positives are correct, and recall to ask how many actual positives I found. F1 combines precision and recall using their harmonic mean. Macro F1 calculates F1 for each class and gives every class equal weight, which matters when I care about minority classes too.
 
-A confusion matrix shows which actual classes are predicted as which labels. Inspecting per-class recall and confusions can reveal weaknesses hidden by overall accuracy.
+I use a confusion matrix to see which labels my model predicts for each actual class. Looking at per-class recall and the mistakes in that matrix can reveal problems that overall accuracy hides.
 
-For binary predictions, changing the positive-class probability threshold trades precision against recall. Select a threshold on suitable validation data, not the final test set.
+For binary predictions, I can change the positive-class probability threshold to trade precision against recall. I choose that threshold using suitable validation data, not the final test set.
 
 ## Evidence and uncertainty
 
-A saved notebook configuration, an executed cell output, a hold-out metric, a cross-validation result, and a Kaggle leaderboard score are different forms of evidence. State which one supports a claim. Repeated model selection on one hold-out requires additional independent validation before interpreting the selected score as general performance.
+In my own notebooks, I keep a saved configuration, executed cell output, hold-out metric, cross-validation result, and Kaggle leaderboard score separate. Each is a different kind of evidence. If I repeatedly choose models on one hold-out set, I need another independent evaluation before I treat the selected score as a measure of general performance.

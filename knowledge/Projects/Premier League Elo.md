@@ -1,18 +1,20 @@
 ---
-title: Premier League Elo ratings dashboard
+title: My Premier League Elo dashboard
 category: project
 evidence: implemented_project
 updated: 2026-11-30
 ---
 
-# Premier League Elo ratings dashboard
+# My Premier League Elo dashboard
 
-This was Felix's first substantial Python project. It calculates team Elo ratings from historical Premier League matches and presents them in a Streamlit dashboard, with README coverage from the 1992–93 season through 2024–25. It does not use machine learning; the work in data analysis and visualization helped Felix become comfortable with Python and sparked his interest in data analysis.
+I was reading an article about chess Elo ratings when I noticed how fair the system seemed as a way to compare players. I started wondering whether I could apply the same idea to football teams, where ordinary league rankings only show the current table and do not express how a team's strength changes from match to match. That question became my first Python project.
 
-The workflow uses Python and pandas for data preparation and rating calculations, with Plotly for interactive visualization. Views include team rating trends across seasons, match-by-match ratings, and the largest single-season rating gains and losses. Charts include line, bar, and bubble plots.
+I wrote a program to calculate Elo ratings for Premier League teams and made an interactive dashboard to show how the ratings changed over time. The dashboard covers seasons from 1992–93 to 2024–25, according to its README.
 
-The repository separates raw and processed data, calculation notebooks, and dashboard code. The project demonstrates data processing, sequential rating updates, interactive presentation, and turning an analytical method into a usable application.
+I used Python and pandas to prepare the match data and update team ratings. I used Plotly for charts and Streamlit for the dashboard. Visitors can explore team rating trends by season, match-by-match changes, and the largest rating gains and losses in a season. I used line, bar, and bubble charts to show different views of the results.
 
-Elo updates compare the observed match result with the result expected from the teams' current ratings. A stronger-than-expected result raises a team's rating; a weaker-than-expected result lowers it. Exact match preprocessing and rating parameters should be read from implementation before quoting them.
+This project does not use machine learning. Building it helped me get more comfortable with Python, data analysis, and making results easy to explore. It was one of the things that got me interested in data analysis.
 
-The README records this dashboard link: https://premier-leaguelo-ratings-dashboard.streamlit.app/ . The link is a project reference; this collection does not independently establish its current uptime or refresh schedule.
+The rating update compares the result of a match with the result expected from the teams' current ratings. A better-than-expected result raises a team's rating; a worse-than-expected result lowers it. I would check the actual code before giving exact rating parameters or match-data processing details.
+
+Project link listed in my README: https://premier-leaguelo-ratings-dashboard.streamlit.app/ . I have not independently checked whether the app is currently online or when its data was last refreshed.

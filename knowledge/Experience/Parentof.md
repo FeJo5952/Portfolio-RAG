@@ -1,20 +1,20 @@
 ---
-title: Parentof Data Analyst experience
+title: My Data Analyst experience at Parentof
 category: experience
 evidence: professional_summary
 updated: 2026-11-30
 ---
 
-# Parentof experience
+# My experience at Parentof
 
-Felix's recorded role at Parentof is Data Analyst, beginning August 2025. The latest professional context dated 29 November 2026 describes the employment as ongoing. This date is a snapshot, not an assertion that employment remains current indefinitely.
+I joined Parentof as a Data Analyst in August 2025. My latest professional record, dated 29 November 2026, describes the role as ongoing. That is a dated snapshot, so please confirm whether I still work there.
 
-Parentof works with developmental assessments and neurocognitive gameplay. At a public overview level, assessment data supports scoring, reports, recommendations, and growth planning.
+Parentof works with developmental assessments and neurocognitive gameplay. At a high level, assessment data can support scoring, reports, recommendations, and growth planning.
 
-Felix's work developed from analysis, Excel, and Python scripts toward model building, ML pipelines, API services, and cloud deployment. His documented professional account includes scoring/reporting services deployed on GCP Cloud Run and service/pipeline work involving FastAPI and Cloud Build.
+My work developed from data analysis, Excel, and Python scripts toward model building, machine-learning pipelines, APIs, and cloud deployment. I also worked on scoring and reporting services deployed on GCP Cloud Run, and service and pipeline work involving FastAPI and Cloud Build.
 
-An XGBoost recommendation system was deployed and qualitatively evaluated against coaches' expectations. The available record does not establish independent predictive validation, scale, or quantified business impact.
+I worked on an XGBoost recommendation system that was deployed. We qualitatively evaluated its recommendations against coaches' expectations. The records I have do not show a separate predictive benchmark, scale, or measured business impact, so I do not make those claims.
 
-The recommendation system and scoring/reporting services are different parts of Felix's documented work. The record does not establish that Felix personally designed and implemented every component of the wider assessment platform.
+The recommendation system and the scoring and reporting services were different parts of my work. I do not claim to have designed and built every part of Parentof's wider assessment platform.
 
-This public summary omits internal records, child-level data, proprietary scoring formulas, operational identifiers, and employer infrastructure details.
+I have kept internal records, child-level data, proprietary scoring rules, operational identifiers, and employer infrastructure details out of this public summary.

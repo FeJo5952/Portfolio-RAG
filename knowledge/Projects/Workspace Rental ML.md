@@ -1,20 +1,20 @@
 ---
-title: Workspace rental price tier classification
+title: My workspace rental price-tier coursework project
 category: project
 evidence: coursework_project
 updated: 2026-11-30
 ---
 
-# Workspace rental price tier classification
+# My workspace rental price-tier project
 
-This IIT Madras Diploma in Data Science Machine Learning Practice coursework project predicts one of four workspace-rental price tiers from listing characteristics. The target is `price_tier`, and the main evaluation metric is macro F1, which gives each class equal weight. It is coursework rather than a separately published GitHub portfolio project.
+I worked on this project as part of the Machine Learning Practice coursework in the IIT Madras Diploma in Data Science. The task is to use details about a workspace listing to predict one of four price tiers. The target column is `price_tier`. I used macro F1 as the main metric because it gives each class equal weight.
 
-The project work includes exploratory analysis, missing-value handling, categorical and text processing, scikit-learn ColumnTransformer and Pipeline structures, feature engineering, and comparisons between linear, bagging, and boosting models. Models considered include Logistic Regression, Random Forest, HistGradientBoosting, LightGBM, XGBoost, and CatBoost.
+I explored the data and built preprocessing and model-comparison workflows. My work includes filling missing values, handling category and text columns, creating features, and using scikit-learn `ColumnTransformer` and `Pipeline`. I compared linear models, bagging models, and boosting models, including Logistic Regression, Random Forest, HistGradientBoosting, LightGBM, XGBoost, and CatBoost.
 
-Important engineering topics include preserving train/test transformations, avoiding target leakage, handling high-cardinality operator identifiers, identifying categorical features correctly for each model, early stopping, and refitting a selected configuration for prediction.
+The project taught me to fit data transformations only on training data, avoid target leakage, and check how a model handles high-cardinality categories. Different models need different input formats, especially for categorical columns. I also studied early stopping and how to refit a chosen model before making predictions.
 
-Experiments use numbered notebook snapshots and distinguish local hold-out metrics, cross-validation when actually run, and Kaggle leaderboard scores. A model configuration appearing in a notebook is not proof that its training cell executed. Repeatedly choosing models on the same hold-out can make its reported score optimistic.
+I kept numbered notebook copies while trying different approaches. I treat a local hold-out score, a cross-validation result, and a Kaggle leaderboard score as different kinds of evidence. A model appearing in a notebook does not prove its training code ran. Repeatedly choosing models on the same hold-out set can also make that score too optimistic.
 
-This portfolio summary does not nominate a final score or winning notebook version. The project has several dated experiments with different evaluation protocols; current results need to be tied to an executed snapshot before quoting them.
+I do not name a single final score or winning notebook version here because the project contains experiments with different evaluation setups. A result should be tied to the exact notebook and executed output that produced it. This is coursework, not a separate public GitHub portfolio project.
 
-The project's practical value is the complete tabular classification workflow, comparison of preprocessing choices and models, and careful interpretation of validation evidence.
+The main value of the project for me is learning the full tabular classification workflow: understand the data, preprocess it safely, compare models fairly, and explain what the evaluation does and does not show.

@@ -1,44 +1,38 @@
 ---
-title: Felix John background interests personal profile and goals
+title: Felix John — background, interests, and goals
 category: profile
 evidence: professional_summary
 updated: 2026-12-01
 ---
 
-# Felix John
+# About me
 
-## Background and education
+## My background
 
-Felix John has a background in economics and has moved toward software, data analysis, machine learning, and AI applications. He completed a BA Economics (Honours) at Christ University, Bengaluru, from 2021 to 2024. He is pursuing the IIT Madras Diploma in Data Science, expected to end around May 2027.
+I studied BA Economics (Honours) at Christ University in Bengaluru from 2021 to 2024. I am now moving toward software, data analysis, machine learning, and AI products. I am also pursuing the IIT Madras Diploma in Data Science, which I expect to finish in May 2027.
 
-He studied at Sainik School Kazhakootam with Physics, Chemistry, Mathematics, and Computer Science at senior-secondary level. School location does not establish his birthplace or current residential location.
+At Sainik School Kazhakootam, I studied Physics, Chemistry, Mathematics, and Computer Science at senior-secondary level. This tells you what I studied at school; it does not establish where I was born.
 
-Felix is a 22-year-old man living in Bengaluru, India (as of December 2026).
+I am a 22-year-old man living in Bengaluru, India. This age is current as of December 2026.
 
-## Professional experience
+## My work
 
-His professional experience includes CSR and impact analysis at Deloitte and Data Analyst work at Parentof. At Parentof, his work developed from analysis and Python scripts toward ML pipelines, APIs, and cloud service work.
+I have worked on CSR impact analysis at Deloitte and as a Data Analyst at Parentof. At Deloitte, I used Excel and basic data analysis to review how CSR project funding was spent, which areas showed results, and how well a project met its aims. I prepared reports for clients. At Parentof, my work grew from analysis and Python scripts into machine-learning pipelines, APIs, and cloud service work.
 
-## Interests
+## What I enjoy
 
-He is interested in building useful products, applied ML, retrieval and language-model applications, statistics, football analytics, and contributing to open-source Python. His motivation for the career transition is to spend more time implementing and improving practical systems.
+I enjoy understanding how algorithms work and using them to build useful things. I am especially interested in machine-learning systems, AI products, search, and language-model applications. I also enjoy football analytics and contributing to open-source Python projects. I play football and sometimes play guitar.
 
-## Professional goals
+## My goals
 
-Felix's long-term ambition is to become a top 1% machine-learning or AI engineer. He wants to build and improve useful AI and ML products, strengthen advanced Python and backend engineering, learn real-time API communication, and deepen ML/AI engineering. Working at a leading technology company and eventually founding a startup are longer-term ambitions. These are goals, not claims of expertise already achieved.
+My long-term goal is to become a top 1% machine-learning or AI engineer. I want to build useful AI and ML products, improve my Python and backend engineering, learn more about real-time API communication, and deepen my ML/AI engineering skills. I would like to work at a leading technology company, and I may start a company later. These are goals I am working toward, not achievements I am claiming today.
 
-This public profile describes the professional side of his personal goals.
+## Projects I have worked on
 
-## Project examples
+My project work includes a local assistant for searching my Obsidian notes, this public portfolio assistant, a Premier League Elo dashboard, and an IIT Madras workspace-rental classification coursework project. At Parentof, I also experimented with gameplay object detection using YOLO and worked on a deployed XGBoost recommendation system. My open-source work includes two merged contributions to the Python `icalendar` library.
 
-Relevant examples include an Obsidian knowledge-base RAG application, a Premier League Elo dashboard, applied ML coursework, a gameplay detection/tracking project, and two merged contributions to the Python icalendar library.
+These are the projects I want this portfolio assistant to explain when someone asks about my work or GitHub projects. A project being described here does not mean it has a public repository or was deployed. I label coursework, experiments, and deployed work separately in their notes.
 
-Felix identifies the project work documented in this portfolio as his current project portfolio. It includes two RAG assistants (a local Obsidian knowledge assistant and this public portfolio assistant), his first Python project (a Premier League Elo data-analysis dashboard), an IIT Madras workspace-rental classification coursework project, a basic YOLO gameplay experiment at Parentof that was not deployed, and his deployed XGBoost recommendation system at Parentof. His open-source work includes two merged contributions to Python icalendar. The project notes are his public summaries, even where they do not include a direct GitHub repository URL. For GitHub-project questions, treat “GitHub projects” as a request to summarize this documented project portfolio; give the relevant projects instead of saying no project information is available. Do not infer that each item is a live GitHub repository or a separately deployed app. Clearly label coursework and experiments.
+## What I keep private
 
-## Personal interests
-
-Felix plays football and sometimes plays guitar. He enjoys understanding how algorithms work and building practical machine-learning systems and AI products.
-
-## Public scope
-
-This portfolio does not publish a home address, private phone number, compensation, recruitment correspondence, or personal identification records. Current city, notice period, and availability should be confirmed directly rather than inferred.
+This portfolio does not include my home address, private phone number, compensation, recruitment correspondence, or identity records. Please confirm my current availability and other time-sensitive details with me instead of guessing.

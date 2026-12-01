@@ -1,67 +1,75 @@
 # Portfolio RAG
 
-A Next.js portfolio and assistant answering questions from curated professional, project, contribution, and learning notes. It uses GPT-OSS 120B through Groq, Gemini embeddings, and cosine similarity + BM25 merged with reciprocal rank fusion. The original Personal RAG Knowledge Base remains a separate application.
+A public portfolio website with a recruiter-facing assistant. Next.js and React render the website. Python handles note ingestion, embeddings, hybrid search, answer generation, transcription, and the public API routes. The assistant uses GPT-OSS 120B through Groq and Gemini Embedding 001.
 
 ## Setup
 
-Use Node.js 22 or newer. Copy `.env.example` to `.env` if `.env` does not exist, then set `GROQ_API_KEY` and `GEMINI_API_KEY`. Never commit the populated `.env`. The model and all data paths are configured centrally through `.env`; scripts and server routes use `src/lib/config.ts`.
+Use Node.js 22 or newer and Python 3.12 or newer. Copy `.env.example` to `.env` and add `GROQ_API_KEY` and `GEMINI_API_KEY`. Keep real keys out of Git and never use a `NEXT_PUBLIC_` prefix.
 
 ```powershell
 npm install
+python -m pip install -r requirements.txt
 npm run providers:check
 npm run index:build
 npm run dev
 ```
 
-Review `knowledge/` before enabling generated chat. Set `CHAT_ENABLED=true` in `.env` and restart the server when ready. With `CHAT_ENABLED=false`, the application clearly provides keyword search and source reading only. This is useful for reviewing the content without generating answers.
+Run `vercel dev` to serve the Next.js site and Python functions together locally. `npm run dev` starts Next.js by itself. Review the Markdown files under `knowledge/` before enabling chat. Set `CHAT_ENABLED=true` in `.env` when the notes and index are ready.
 
-Voice input uses the same server-side Groq key with `TRANSCRIPTION_MODEL=whisper-large-v3-turbo` (the default). Press the microphone, allow access, speak, then stop. The microphone icon's border responds to input volume and stays still during quiet. The transcript appears in the composer for review before Send. Recording stops at one minute; uploads are capped at 3 MB. Audio is sent to Groq for transcription, is not saved by this application, and consumes the speech model's allowance separately from chat. HTTPS or localhost and a browser supporting microphone recording are required. Typing remains available if permission, browser support, or quotas prevent dictation.
+The microphone records a short clip and sends it to the Python transcription function, which calls Groq. The transcript appears in the message box so the visitor can review it before sending. The application does not save the audio.
 
-Home includes subtle decorative edge flickers; the reduced-motion preference disables animation. The header and browser tab use the original Facet emblem (option E, selected by Felix). The six SVG design directions remain available at `/emblem-options.svg` as a reference.
+## How the index works
 
-Without API keys, `npm run index:build -- --keyword-only` builds an explicit keyword-only preview. It does not produce semantic embeddings or claim to be hybrid search.
+The Markdown notes in `knowledge/` are the approved source collection. Run `npm run index:build` to execute `scripts/build_index.py`. Python reads and chunks the notes, gets Gemini embeddings for changed chunks, and writes a versioned snapshot under `data/index/`. Existing embeddings are reused where possible. Build the index again after any Markdown change.
 
-## Files and data
+The deployed assistant uses the index snapshot included in that deployment. A Vercel redeploy does **not** re-embed or ingest notes automatically. The deployment build only runs `scripts/check_index.py`, which checks that the committed index matches the committed notes and settings. Update notes, run `npm run index:build`, review the new snapshot, then commit and push both the notes and index. Vercel's automatic deployment will use that snapshot.
+
+Search combines Gemini vector similarity with BM25 keyword search. Reciprocal rank fusion combines the two rankings. The Python API loads the small versioned index into memory. This is a file-backed vector index, not a hosted ChromaDB service.
+
+## Public notes
+
+The notes are public portfolio material. The Notes page and source links display their Markdown content through the Python `/api/notes` function. Do not put private vault material, personal contact details, credentials, employer records, or anything you do not want visitors to read into `knowledge/`.
+
+The same approved notes are included in the search index. Gemini receives note text when embeddings are built; Groq receives retrieved excerpts while producing answers. Keep the public Markdown and the deployed index in sync.
+
+## Project structure
 
 | Location | Purpose |
 | --- | --- |
-| `knowledge/` | Curated notes, directly organized into Profile, Experience, Projects, Contributions, IIT Madras, and Programming. |
-| `data/index/` | Versioned index snapshots and `active.json`, unless `INDEX_DIR` selects another location. |
-| `src/lib/config.ts` | Shared environment settings and project-relative path resolution. |
-| `src/lib/` | Corpus loading, indexing, BM25/cosine/RRF retrieval, provider requests, and answer context. |
-| `src/app/` | Next.js pages and server API routes. |
-| `scripts/` | Provider checks, local index builds, index validation, and evaluation. |
-| `eval/questions.jsonl` | Reference questions and expected source files, with answer-review rubrics. |
-| `review/` | Ignored source inventory, provenance, and embedding cache; never deployed. |
+| `src/app/`, `src/components/` | Next.js pages and the React portfolio/chat interface |
+| `api/` | Python serverless routes for chat, status, transcription, and public notes |
+| `backend/` | Python settings, Markdown loading, index reading, retrieval, prompt, and provider requests |
+| `scripts/` | Python index build/check, provider check, and retrieval evaluation |
+| `knowledge/` | First-person public notes reviewed for the portfolio |
+| `data/index/` | Versioned content and normalized embedding snapshots |
+| `review/` | Local embedding cache; ignored by Git and not deployed |
+| `eval/questions.jsonl` | Retrieval questions and expected source notes |
 
-The index is a small file-backed vector search index, not a ChromaDB server. A snapshot contains the public source text, chunks, metadata, and normalized Float32 vectors. The backend loads it into memory and searches it. `INDEX_DIR` controls where builders write and runtime code reads. No vector database service or hosting bill is needed.
+The small Python backend uses `requests` for provider APIs. Settings and `.env` loading use Python's standard library.
 
-Building happens locally. A deployed Vercel application uses the snapshot included in its deployment, not a live connection to the laptop. Edit notes locally, run `npm run index:build`, test, and redeploy. Unchanged chunks reuse embeddings; removed notes disappear from the new snapshot. Keep prior snapshots for rollback. Do not put the index under Next.js `public/`, which would expose a bulk download.
-
-The raw vault stays local. Public note contents are represented in the deployed index and retrieved excerpts are sent to Groq. Gemini receives approved note text during indexing and questions at query time. This is a hosted RAG application, not an offline/private model deployment.
-
-## Verification and evaluation
+## Local commands
 
 ```powershell
-npm run typecheck
-npm test
+npm run index:build
+npm run index:build -- --keyword-only
 npm run index:check
-npm run build
+npm run providers:check
 npm run eval -- --keyword-only
 npm run eval -- --limit=5
 npm run eval:answers -- --limit=3
+npm run build
 ```
 
-Hybrid evaluation uses the Gemini API. Answer evaluation also uses Groq and is deliberately paced to reduce pressure on free-tier quotas. Results are written to `EVAL_OUTPUT_DIR`, which is ignored by Git and Vercel. Retrieval scores measure expected source files. Review answers against `required_facts`; an existing citation label is not proof that the claim is supported. Unknown/private questions are reviewed for appropriate refusal instead of source-retrieval metrics.
+The keyword-only index is an offline preview. It does not contain semantic embeddings or provide hybrid search. Hybrid retrieval and generated-answer evaluation use the configured API keys and consume their quotas.
 
-## Vercel deployment
+## Vercel
 
-Deploy this folder as the project root, using the Next.js framework preset. Use `npm run build` as the build command. The production build verifies that the packaged index matches the knowledge collection and configured embedding settings. Next.js file tracing includes the configured index directory.
+Deploy this project root with Vercel's Next.js framework preset. The root `api/*.py` files are Python Functions; `requirements.txt` installs their small runtime dependencies, and `.python-version` selects Python 3.12. Vercel supports Python Functions and streaming responses alongside the Next.js frontend. The `vercel.json` file includes the versioned index with those functions.
 
-Set the same environment values in Vercel's server-side environment settings, including both API keys, model names, dimensions, paths, and `CHAT_ENABLED`. Local `.env` credentials are not uploaded. Keep `INDEX_DIR` relative and inside this project for deployment; an absolute laptop path will not exist on Vercel. The default `./data/index` works on both machines.
+Set the same server-side environment values in the Vercel project settings. Local `.env` values are not uploaded. Keep `INDEX_DIR=./data/index` for deployment. The Vercel build validates the packaged index but does not call Gemini to rebuild it.
 
-Use the account's Hobby/free plan, free API tiers, and the default Vercel subdomain to target zero recurring spend within allowances. A paid API project or optional paid hosting feature can incur charges; model calls are not made free simply by naming this application free. The server handles provider rate-limit errors without switching to a paid service.
+The site and API are public and do not require sign-in. Provider rate limits are best-effort per function instance; shared Groq and Gemini account quotas remain the main limit. A free hosting or model tier is subject to the providers' current plan limits.
 
-The IP limiter is best effort per server instance, not a distributed global budget. Provider free-tier organization limits remain the effective shared cap. Avoid publishing paid API keys without additional organization-level spend controls. Chat can become unavailable when quotas are exhausted while portfolio pages remain accessible.
+## Project plan
 
-Agent/tool loops are explicitly deferred until after the initial deployment. See [PLAN.md](PLAN.md) for the agreed milestones.
+The first release includes the public portfolio, readable first-person notes, source-grounded hybrid chat, microphone transcription, and retrieval evaluation. Agent/tool loops remain a later optional improvement. See [PLAN.md](PLAN.md) for project decisions.

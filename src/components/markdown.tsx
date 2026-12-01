@@ -1,8 +1,9 @@
 "use client";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
-import type { PublicSource } from "@/lib/types";
 import { normalizeCitations } from "@/lib/citations";
+
+type PublicSource = { id: string };
 
 export function Markdown({ text, sources = [] }: { text: string; sources?: PublicSource[] }) {
   const linked = normalizeCitations(text).replace(/\[S(\d+)\]/g, (original, number) => {

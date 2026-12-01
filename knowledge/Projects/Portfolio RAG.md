@@ -1,24 +1,32 @@
 ---
-title: Local and portfolio retrieval augmented generation systems
+title: My personal and portfolio RAG assistants
 category: project
 evidence: work_in_progress
-updated: 2026-11-30
+updated: 2026-12-01
 ---
 
-# Retrieval augmented generation projects
+# My retrieval-augmented generation projects
 
-Felix has built two related retrieval augmented generation systems. The first is a local personal knowledge assistant over an Obsidian vault. The second is this public recruiter-facing portfolio assistant. They share the idea of grounded answers with source notes but serve different audiences and use different deployment architectures.
+I have worked on two related retrieval-augmented generation (RAG) assistants. One helps me search my personal Obsidian notes on my computer. The other is this public portfolio assistant, which helps visitors learn about my work. Both retrieve relevant passages before asking a language model to write an answer, but they use different notes and serve different audiences.
 
-## Local personal knowledge assistant
+## My local Obsidian assistant
 
-The local application reads Obsidian Markdown, chunks notes, embeds them using EmbeddingGemma through Ollama, and stores vectors and metadata in ChromaDB. It offers a terminal interface and Streamlit UI. Dense retrieval and BM25 are combined with reciprocal rank fusion; optional reranking and a PostgreSQL catalog/Text-to-SQL path are also documented. Llama 3.1 8B generates local answers. A small development evaluation recorded better retrieval scores for hybrid search than dense-only retrieval, while multi-note synthesis remained a weakness. Detailed architecture, metrics, and limitations are in this note's companion section below.
+My local assistant reads Markdown files from my Obsidian vault and splits them into smaller passages. It uses EmbeddingGemma through Ollama to turn passages into vectors and stores those vectors and their details in ChromaDB. I can use it from a terminal or a Streamlit page.
 
-## Public portfolio assistant
+For search, I combine semantic similarity with BM25 keyword search. Reciprocal rank fusion combines the two ranked result lists. The project also includes optional reranking and a PostgreSQL catalog with a Text-to-SQL path. Llama 3.1 8B generates answers locally. In a small development evaluation, hybrid search retrieved expected notes better than dense-only search, but combining information from several notes remained difficult. Those results apply only to that small evaluation set.
 
-The public application uses Next.js, GPT-OSS 120B through Groq for answers, and Gemini embeddings. It stores a versioned index of approved public document chunks, metadata, and vectors; the backend loads that index into memory. There is no separate ChromaDB or PostgreSQL service in this design. Hybrid retrieval combines cosine similarity and BM25 using reciprocal rank fusion.
+## My public portfolio assistant
 
-The knowledge collection is curated for public use: professional background, experience summaries, project descriptions, contributions, and selected technical learning notes. Raw private vault material is not an ingestion source for the deployed application.
+I am building this assistant so recruiters and other visitors can ask questions about my background, experience, projects, open-source work, and learning. I want it to make my portfolio easier to explore: visitors can ask a question instead of searching through a long page. The assistant should help them understand who I am and what I have worked on.
 
-The portfolio assistant is deployed as a website. A bounded tool-using agent loop remains deferred. The public interface also supports speech-to-text dictation through Groq's Whisper API; recorded audio is transcribed for the visitor's current question.
+I use a Next.js website with a Python backend, GPT-OSS 120B through Groq for answers, and Gemini embeddings for semantic search. I keep a reviewed set of Markdown notes in the project. A Python ingestion script splits the notes into passages, asks Gemini to embed them, and writes a versioned index. The application loads that index into memory.
 
-The local system and public assistant are separate implementations. Local Ollama/ChromaDB details and their recorded evaluation figures apply only to the personal knowledge assistant, not to the public portfolio app.
+When a visitor asks a question, the application combines vector similarity with BM25 keyword search using reciprocal rank fusion. It sends the most relevant passages and the question to Groq. The answer cites those passages, and visitors can open the public notes to read more. The notes are written in first person so they sound like my own account of my background and work.
+
+The index is packaged with the application, so I do not need a separate ChromaDB or PostgreSQL service for this public project. When I edit the notes, I need to run the ingestion script to build a fresh index and include it in a new deployment. The deployed website does not read new files from my laptop automatically.
+
+The public assistant also supports speech-to-text input through Groq's Whisper API. The browser sends a recording for transcription, then lets the visitor review the text before sending the question. A bounded tool-using agent loop is a possible later improvement; it is not part of the current assistant.
+
+## What I learned
+
+Building these assistants helped me connect document processing, embeddings, keyword search, vector search, API calls, and a user interface. I also learned that answer quality depends on how clearly and completely I write the notes. The local and public systems are separate applications: local Ollama and ChromaDB details and evaluation results describe my personal assistant, not this public portfolio.

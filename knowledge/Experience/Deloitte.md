@@ -1,16 +1,16 @@
 ---
-title: Deloitte analysis experience
+title: My Deloitte analysis experience
 category: experience
 evidence: professional_summary
 updated: 2026-11-30
 ---
 
-# Deloitte experience
+# My experience at Deloitte
 
-After his economics degree, Felix worked at Deloitte on impact evaluation of CSR projects. He used Excel for data analysis to assess where project funding had been allocated, which areas showed success, and whether the CSR project had met its aims. He prepared a final client report with the findings.
+After my economics degree, I worked at Deloitte on impact evaluation for corporate social responsibility (CSR) projects. I used Excel and basic data analysis to review where project money had gone, which areas showed results, and whether each project had met its aims. I brought the findings together in a final report for the client.
 
-The formal employment title recorded in his professional context is Analyst, Finance Transformation, within Technology & Transformation. The formal title and the description of his day-to-day CSR analysis refer to different aspects of the same experience.
+My recorded formal title is Analyst, Finance Transformation, in Technology & Transformation. That title describes my formal role; the CSR analysis describes the work I did day to day.
 
-He reports an internship before full-time employment. Exact separate internship and full-time dates are not established in this public collection and should not be inferred from an aggregate resume range.
+I also had an internship before my full-time employment. The public information I have collected does not establish the separate dates for those two periods, so I do not give exact dates here.
 
-The experience contributed to his interest in analysis and practical problem solving. His subsequent direction emphasizes building software, data pipelines, and ML/AI applications. No unverified client names, project budgets, or impact figures are published here.
+This work gave me experience using data to answer practical questions and explain findings clearly. Since then, I have been moving toward building software, data pipelines, and machine-learning and AI applications. I do not include client names, project budgets, or impact figures here because I have not verified that they are suitable to publish.

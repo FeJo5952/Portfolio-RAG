@@ -1,30 +1,30 @@
 ---
-title: Mathematics probability and statistics learning
+title: What I learned in mathematics, probability, and statistics
 category: learning
 evidence: learning_summary
 updated: 2026-11-30
 ---
 
-# Mathematics, probability, and statistics
+# My mathematics, probability, and statistics notes
 
-The IIT Madras learning notes include linear algebra, calculus, probability, descriptive statistics, and common probability distributions. These summaries explain study topics; they do not establish that the diploma or all associated courses are completed.
+In my IIT Madras coursework, I have studied linear algebra, calculus, probability, descriptive statistics, and common probability distributions. These are learning notes; they do not mean that I have finished the diploma or every course.
 
 ## Linear algebra and calculus
 
-Vectors and matrices represent numerical data and transformations. Matrix multiplication depends on compatible dimensions and is generally not commutative. The null space contains vectors mapped to zero. An inverse exists only for an invertible square matrix; solving a system should not be confused with assuming every matrix has an inverse.
+I use vectors and matrices to represent numerical data and transformations. I check matrix dimensions before multiplying them, and I remember that matrix multiplication is generally not commutative. The null space is the set of vectors that a matrix maps to zero. I also learned that only an invertible square matrix has an inverse; solving a system does not mean every matrix has one.
 
-A derivative measures local change. Partial derivatives differentiate a multivariable function with respect to one input while holding the others fixed. The gradient collects those partial derivatives. Gradient descent updates parameters in the direction opposite the gradient of a differentiable objective, using a learning rate.
+I think of a derivative as a measure of local change. A partial derivative looks at one input of a multivariable function while holding the others fixed, and the gradient collects those partial derivatives. Gradient descent uses the gradient and a learning rate to update parameters toward a lower value of a differentiable objective.
 
-Taylor approximations use derivatives to approximate a function near a point. First-order approximations use a local linear term; second-order approximations also include curvature information.
+I use Taylor approximations to estimate a function near a point. A first-order approximation uses a local linear term; a second-order approximation also accounts for curvature.
 
 ## Probability
 
-Conditional probability expresses the probability of one event given another. Bayes' rule relates P(A given B) to P(B given A), the prior P(A), and P(B), when the conditioning probability is nonzero. Independence means joint probability factors into a product; it does not mean events are mutually exclusive.
+I use conditional probability to describe the chance of one event when another event is known. Bayes' rule connects P(A given B) to P(B given A), the prior P(A), and P(B), when P(B) is not zero. I distinguish independence, where joint probability factors into a product, from mutual exclusivity.
 
-Permutations count ordered arrangements; combinations count unordered selections. Their assumptions, such as whether repetition is allowed, must match the problem.
+I use permutations to count ordered arrangements and combinations to count unordered selections. Before choosing a formula, I check whether the problem allows repetition.
 
 ## Statistics and distributions
 
-Mean, median, and mode summarize different aspects of a distribution. Variance and standard deviation measure spread. The mean is more sensitive to extreme observations than the median.
+I use the mean, median, and mode to summarize different parts of a distribution. Variance and standard deviation describe spread. I remember that extreme observations can move the mean more than the median.
 
-Bernoulli models a binary outcome. Binomial counts successes in a fixed number of independent Bernoulli trials with a common success probability. Other notes discuss discrete uniform, hypergeometric, and probability-distribution concepts. Select a distribution by checking the assumptions of the data-generating situation, rather than by matching a familiar formula.
+I studied the Bernoulli distribution for a single binary outcome and the binomial distribution for successes across a fixed number of independent trials with the same success probability. I also studied discrete uniform and hypergeometric distributions. I choose a distribution by checking whether its assumptions fit the situation, rather than by picking a familiar formula.
