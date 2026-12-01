@@ -13,6 +13,22 @@ const suggestions = [
   { label: "Python & ML", question: "How has Felix used Python and machine learning?" },
 ];
 
+function SourceList({ sources }: { sources: PublicSource[] }) {
+  const notes = new Map<string, { source: PublicSource; labels: string[] }>();
+  sources.forEach((source, index) => {
+    const existing = notes.get(source.id);
+    const label = `S${index + 1}`;
+    if (existing) existing.labels.push(label);
+    else notes.set(source.id, { source, labels: [label] });
+  });
+  return <details className="sources"><summary>Read the sources <span>{notes.size}</span></summary>
+    {Array.from(notes.values()).map(({ source, labels }) =>
+      <a className="source-link" href={`/sources/${source.id}`} key={source.id} target="_blank" rel="noopener noreferrer">
+        <span>{labels.join(", ")}</span><div><strong>{source.title}</strong></div><span aria-hidden="true">↗</span>
+      </a>)}
+  </details>;
+}
+
 export function Chat() {
   const [chatReady, setChatReady] = useState(false);
   const [questionLimit, setQuestionLimit] = useState(1200);
@@ -85,15 +101,13 @@ export function Chat() {
     </button></div>}
     <div className="conversation" role="log" aria-live="polite" aria-relevant="additions text">
       <div className="chat-welcome">
-        <h1>Hi, I am <span className="accent">Ditto</span><span className="greeting-dots" aria-hidden="true">....</span></h1>
-        <p>Felix’s personal AI assistant · Ask me about his work, projects, and interests.</p>
+        <h1>  Hi, I am <span className="accent">Ditto</span><span className="greeting-dots" aria-hidden="true">....</span></h1>
+        <p>Felix’s personal AI assistant · I'm here to guide you about his work, projects, and interests.</p>
       </div>
       {messages.map((message, i) => <div className={`message ${message.role}`} key={i}>
         <span className="message-label">{message.role === "user" ? "You" : "Ditto"}</span>
         {message.content ? <Markdown text={message.content} sources={message.sources} /> : !message.error && <span className="thinking">Looking through the notes<span>…</span></span>}
-        {!!message.sources?.length && <details className="sources"><summary>Read the sources <span>{new Set(message.sources.map((s) => s.id)).size}</span></summary>
-          {message.sources.map((source, number) => <a className="source-link" href={`/sources/${source.id}`} key={`${source.id}-${number}`} target="_blank" rel="noopener noreferrer"><span>S{number + 1}</span><div><strong>{source.title}</strong><small>{source.section}</small></div><span aria-hidden="true">↗</span></a>)}
-        </details>}
+        {!!message.sources?.length && <SourceList sources={message.sources} />}
       </div>)}
       <div ref={bottom} />
     </div>
@@ -102,7 +116,7 @@ export function Chat() {
       <label className="sr-only" htmlFor="question">Ask about Felix's work</label>
       <textarea id="question" rows={1} maxLength={questionLimit} value={input} onChange={(e) => setInput(e.target.value)} placeholder="What would you like to know about Felix?" disabled={busy || dictating}
         onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) { e.preventDefault(); ask(input); } }} />
-      <div className="composer-bottom"><span role="status">{voiceStatus || (busy ? "Reading the notes…" : chatReady ? "Answers with sources · Follow-ups welcome" : "Search preview · Browse the source notes")}</span><div className="composer-actions">
+      <div className="composer-bottom"><span role="status">{voiceStatus || (busy ? "Reading the notes…" : chatReady ? "Answers with sources" : "Search preview · Browse the source notes")}</span><div className="composer-actions">
         {chatReady && <Dictation disabled={busy} onTranscript={(text) => { setInput((current) => `${current}${current.trim() ? " " : ""}${text}`.slice(0, questionLimit)); setError(""); }}
           onStatus={(status, active) => { setVoiceStatus(status); setDictating(active); }} onError={setError} />}
         {busy

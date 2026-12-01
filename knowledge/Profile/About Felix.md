@@ -1,11 +1,22 @@
 ---
-title: Felix John — background, interests, and goals
+title: Felix John — profile, contact, background, interests, and goals
 category: profile
 evidence: professional_summary
 updated: 2026-12-01
 ---
 
 # About me
+
+## Profile
+
+- **Name:** Felix John
+- **Email:** [felixjohn5952@gmail.com](mailto:felixjohn5952@gmail.com)
+- **LinkedIn:** [linkedin.com/in/felixjohn5952](https://www.linkedin.com/in/felixjohn5952/)
+- **GitHub:** [github.com/FeJo5952](https://github.com/FeJo5952)
+- **Age:** 22 (as of December 2026)
+- **Current location:** Bengaluru (Bangalore), India
+
+If you would like to contact me about my work, projects, or job opportunities, you can email me or connect with me on LinkedIn. You can explore my public repositories on GitHub. These are my public professional contact details; I do not publish my phone number here.
 
 ## My background
 
