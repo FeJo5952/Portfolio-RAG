@@ -23,12 +23,14 @@ export default function About() {
     <main className="about-page">
       <section className="about-intro" aria-labelledby="about-title">
         <div className="about-name-row">
-          <h1 id="about-title">Felix John<span className="accent">.</span></h1>
+          <h1 id="about-title">Hi, I'm Felix John<span className="accent">.</span></h1>
           <a className="resume-link" href="https://drive.google.com/file/d/1tu847yYp_X7SnOcKzrN2p5CG7xVhMFw7/view?usp=drive_link" target="_blank" rel="noopener noreferrer" title="Open my résumé in Google Drive to view or download it">Download résumé <span aria-hidden="true">↗</span></a>
         </div>
         <div className="about-intro-copy">
-          <p>My background is in economics. Over time, my work and interests have moved toward software, data analysis, machine learning, and AI applications.</p>
-          <p>I enjoy turning a question into something that works: a data pipeline, an API, a dashboard, or an assistant that can find useful information. I’m particularly interested in understanding the decisions behind a system and improving it through experiments.</p>
+          <p>I’m a 22-year-old economics graduate based in Bengaluru. I’ve always been interested in finance, mathematics, and statistics, especially how they can help us understand and solve problems in everyday life.</p>
+          <p>As I was finishing my degree, I began seeing AI become part of everyday life. Tools like ChatGPT changed how I thought about learning and building things. I could explore an unfamiliar idea, understand how something worked, and start turning a question into a working solution. It made me curious about what I could build myself.</p>
+          <p>That curiosity drew me toward data science and machine learning. I wanted to understand the ideas behind these systems and learn how to use them to make useful products. What motivates me is the chance to build something that makes a task easier or has a positive impact on someone’s life.</p>
+          <p>I enjoy building things I can use myself, contributing to projects, and learning as I go. Each project gives me a reason to understand something new, try it out, and improve it. That’s how I want to keep growing: by building, asking questions, and putting what I learn into practice.</p>
           <a className="text-link" href="https://github.com/FeJo5952" target="_blank" rel="noopener noreferrer">Find me on GitHub <span aria-hidden="true">↗</span></a>
         </div>
       </section>

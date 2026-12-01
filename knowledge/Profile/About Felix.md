@@ -29,13 +29,23 @@ At Sainik School Kazhakootam, I studied Physics, Chemistry, Mathematics, and Com
 
 I am a 22-year-old man living in Bengaluru, India. This age is current as of December 2026.
 
+## Why I moved into data science and machine learning
+
+I have always been interested in finance, mathematics, and statistics, especially how they can help us understand and solve problems in everyday life. My economics background is where this story starts.
+
+As I was finishing my degree, I began seeing AI become part of everyday life. Tools like ChatGPT changed how I thought about learning and building things. I could explore an unfamiliar idea, understand how something worked, and start turning a question into a working solution. It made me curious about what I could build myself.
+
+That curiosity drew me toward data science and machine learning. I wanted to understand the ideas behind these systems and learn how to use them to make useful products. What motivates me is the chance to build something that makes a task easier or has a positive impact on someone's life.
+
+I enjoy building things I can use myself, contributing to projects, and learning as I go. Each project gives me a reason to understand something new, try it out, and improve it. That is how I want to keep growing: by building, asking questions, and putting what I learn into practice.
+
 ## My work
 
 I have worked on CSR impact analysis at Deloitte and as a Data Analyst at Parentof. At Deloitte, I used Excel and basic data analysis to review how CSR project funding was spent, which areas showed results, and how well a project met its aims. I prepared reports for clients. At Parentof, my work grew from analysis and Python scripts into machine-learning pipelines, APIs, and cloud service work.
 
 ## What I enjoy
 
-I enjoy understanding how algorithms work and using them to build useful things. I am especially interested in machine-learning systems, AI products, search, and language-model applications. I also enjoy football analytics and contributing to open-source Python projects. I play football and sometimes play guitar.
+I enjoy understanding how algorithms work and using them to build useful things. My interests include finance, mathematics, statistics, machine-learning systems, AI products, search, and language-model applications. I also enjoy football analytics and contributing to open-source Python projects. I play football and sometimes play guitar.
 
 ## My goals
 
