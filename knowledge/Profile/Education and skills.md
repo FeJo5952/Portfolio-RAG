@@ -9,13 +9,15 @@ updated: 2026-11-30
 
 ## Education
 
-Felix completed BA Economics (Honours) at Christ University, Bengaluru, during 2021–2024. His IIT Madras Direct Entry Diploma in Data Science is ongoing. The portfolio does not establish a final diploma completion date.
+Felix completed a BA in Economics (Honours) at Christ University, Bengaluru, during 2021–2024. He is pursuing the IIT Madras Diploma in Data Science, expected to finish around May 2027.
+
+Relevant coursework evidenced by the current collection includes economics and business-data concepts, statistics, probability, mathematics, machine-learning foundations and techniques, and machine-learning practice. The public material does not include a detailed Christ University economics course transcript, so it does not list specific undergraduate course titles.
 
 His learning notes cover Python, SQL, business data management, mathematics, statistics, machine learning foundations, machine learning techniques, and machine learning practice. A note or syllabus documents study material; it does not independently certify completion or mastery.
 
 ## Python and data analysis
 
-He describes his Python level as intermediate. Practical work includes pandas and NumPy data processing, scripting, scikit-learn pipelines, API services, dashboards, and reading and testing an existing Python library. His analysis exposure includes SQL, Excel, BigQuery, Firebase, Mixpanel, and Power BI, with varying depth across tools.
+He describes his Python level as intermediate and is comfortable with data-science work using pandas and NumPy. Practical work includes scripting, scikit-learn pipelines, API services, dashboards, and contributing to an existing Python library. His analysis exposure includes SQL, Excel, BigQuery, Firebase, Mixpanel, and Power BI, with varying depth across tools.
 
 ## Machine learning and retrieval
 
@@ -25,7 +27,7 @@ The local RAG project uses Ollama, EmbeddingGemma, ChromaDB, BM25, reciprocal ra
 
 ## Software and cloud
 
-Work includes FastAPI and GCP Cloud Run/Cloud Build service and pipeline experience. Open-source contribution work includes pytest, type hints, mypy, Ruff, Git branches, pull requests, regression tests, and responding to maintainer review.
+Work includes FastAPI and GCP Cloud Run/Cloud Build service and pipeline experience. Open-source contribution work includes Git branches, pull requests, regression tests, type hints, and responding to maintainer review.
 
 ## Development goals
 

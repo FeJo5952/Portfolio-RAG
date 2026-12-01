@@ -115,6 +115,9 @@ a:focus-visible, button:focus-visible, textarea:focus-visible, summary:focus-vis
 .icon-button svg { width: 21px; height: 21px; flex: none; }
 .icon-button:hover:not(:disabled), .icon-button:focus-visible { background: #e5eae9; }
 .icon-button.is-recording { background: #efe0dc; color: #914c43; }
+.microphone.is-recording { background: #f1e7e2; }
+.microphone.is-recording::before { content: ""; position: absolute; inset: 4px; border: 1px solid #bd786c; border-radius: 8px; opacity: calc(.2 + var(--voice-level, 0) * .7); transform: scale(calc(.78 + var(--voice-level, 0) * .22)); transition: transform 70ms linear, opacity 70ms linear; }
+.microphone.is-recording svg { position: relative; transform: scale(calc(1 + var(--voice-level, 0) * .18)); transition: transform 70ms linear; }
 .icon-tooltip { position: absolute; top: calc(100% + 7px); right: 0; background: var(--ink); color: var(--surface); border-radius: 6px; padding: 4px 9px; font-size: 12px; white-space: nowrap; opacity: 0; pointer-events: none; z-index: 5; }
 .icon-button:hover .icon-tooltip, .icon-button:focus-visible .icon-tooltip { opacity: 1; transition: opacity .15s .4s; }
 .chat-panel { position: relative; z-index: 1; }

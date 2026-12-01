@@ -13,8 +13,8 @@ Parentof works with developmental assessments and neurocognitive gameplay. At a 
 
 Felix's work developed from analysis, Excel, and Python scripts toward model building, ML pipelines, API services, and cloud deployment. His documented professional account includes scoring/reporting services deployed on GCP Cloud Run and service/pipeline work involving FastAPI and Cloud Build.
 
-An XGBoost recommendation prototype was qualitatively compared with coaches' expectations. This is distinct from the scoring/reporting service deployments. The available record does not establish formal production validation of that recommender, independent predictive performance, scale, or quantified business impact.
+An XGBoost recommendation system was deployed and qualitatively evaluated against coaches' expectations. The available record does not establish independent predictive validation, scale, or quantified business impact.
 
-When describing this experience, separate the recommendation prototype from deployed scoring/reporting services. The record does not establish that Felix personally designed and implemented every component of the wider assessment platform.
+The recommendation system and scoring/reporting services are different parts of Felix's documented work. The record does not establish that Felix personally designed and implemented every component of the wider assessment platform.
 
 This public summary omits internal records, child-level data, proprietary scoring formulas, operational identifiers, and employer infrastructure details.

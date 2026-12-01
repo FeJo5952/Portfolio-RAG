@@ -16,12 +16,40 @@ export function Dictation({ disabled, onTranscript, onStatus, onError }: Props) 
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const upload = useRef<AbortController | null>(null);
   const mounted = useRef(false);
+  const [voiceLevel, setVoiceLevel] = useState(0);
+  const analyser = useRef<AnalyserNode | null>(null);
+  const audioContext = useRef<AudioContext | null>(null);
+  const animationFrame = useRef<number | null>(null);
 
   function release() {
     if (timer.current) clearTimeout(timer.current);
     timer.current = null;
     stream.current?.getTracks().forEach((track) => track.stop());
     stream.current = null;
+    if (animationFrame.current !== null) cancelAnimationFrame(animationFrame.current);
+    animationFrame.current = null;
+    analyser.current?.disconnect(); analyser.current = null;
+    void audioContext.current?.close(); audioContext.current = null;
+    setVoiceLevel(0);
+  }
+
+  function watchVoiceLevel(media: MediaStream) {
+    try {
+      const context = new AudioContext();
+      const meter = context.createAnalyser();
+      meter.fftSize = 256;
+      context.createMediaStreamSource(media).connect(meter);
+      const samples = new Uint8Array(meter.fftSize);
+      audioContext.current = context; analyser.current = meter;
+      const sample = () => {
+        if (!mounted.current || !analyser.current) return;
+        meter.getByteTimeDomainData(samples);
+        const rms = Math.sqrt(samples.reduce((sum, value) => sum + (value - 128) ** 2, 0) / samples.length) / 128;
+        setVoiceLevel(rms < .035 ? 0 : Math.min(1, (rms - .035) * 2.8));
+        animationFrame.current = requestAnimationFrame(sample);
+      };
+      void context.resume().then(sample).catch(() => {});
+    } catch { /* Recording continues when a browser cannot expose level metering. */ }
   }
 
   useEffect(() => {
@@ -57,6 +85,7 @@ export function Dictation({ disabled, onTranscript, onStatus, onError }: Props) 
       const media = await navigator.mediaDevices.getUserMedia({ audio: true });
       if (!mounted.current) { media.getTracks().forEach((track) => track.stop()); return; }
       stream.current = media;
+      watchVoiceLevel(media);
       const mimeType = ["audio/webm;codecs=opus", "audio/mp4", "audio/webm", "audio/ogg;codecs=opus"]
         .find((type) => MediaRecorder.isTypeSupported(type));
       if (!mimeType) throw new Error("This browser can't record a supported audio format. Please type your question.");
@@ -118,6 +147,7 @@ export function Dictation({ disabled, onTranscript, onStatus, onError }: Props) 
 
   const recording = phase === "recording";
   return <button type="button" className={`icon-button microphone ${recording ? "is-recording" : ""}`}
+    style={{ "--voice-level": voiceLevel } as React.CSSProperties} data-voice-active={voiceLevel > 0}
     disabled={disabled || phase === "permission" || phase === "transcribing"}
     aria-label={recording ? "Stop recording and transcribe" : "Dictate a question"}
     title={recording ? "Stop recording and transcribe" : "Dictate a question · audio is sent to Groq"}

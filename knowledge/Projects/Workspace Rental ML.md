@@ -7,7 +7,7 @@ updated: 2026-11-30
 
 # Workspace rental price tier classification
 
-This IIT Madras ML Practice project predicts one of four workspace-rental price tiers from listing characteristics. The target is `price_tier`, and the main evaluation metric is macro F1, which gives each class equal weight.
+This IIT Madras Diploma in Data Science Machine Learning Practice coursework project predicts one of four workspace-rental price tiers from listing characteristics. The target is `price_tier`, and the main evaluation metric is macro F1, which gives each class equal weight. It is coursework rather than a separately published GitHub portfolio project.
 
 The project work includes exploratory analysis, missing-value handling, categorical and text processing, scikit-learn ColumnTransformer and Pipeline structures, feature engineering, and comparisons between linear, bagging, and boosting models. Models considered include Logistic Regression, Random Forest, HistGradientBoosting, LightGBM, XGBoost, and CatBoost.
 

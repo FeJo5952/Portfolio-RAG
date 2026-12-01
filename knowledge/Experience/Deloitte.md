@@ -7,7 +7,7 @@ updated: 2026-11-30
 
 # Deloitte experience
 
-After his economics degree, Felix worked at Deloitte. He describes the work as CSR analysis and impact valuation of CSR projects, involving Excel analysis, Word reports, and presentations.
+After his economics degree, Felix worked at Deloitte on impact evaluation of CSR projects. He used Excel for data analysis to assess where project funding had been allocated, which areas showed success, and whether the CSR project had met its aims. He prepared a final client report with the findings.
 
 The formal employment title recorded in his professional context is Analyst, Finance Transformation, within Technology & Transformation. The formal title and the description of his day-to-day CSR analysis refer to different aspects of the same experience.
 
