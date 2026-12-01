@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import parentofLogo from "../parentof.webp";
+import deloitteLogo from "../deloitte.png";
 export const metadata: Metadata = { title: "About — Felix John" };
 
 const projects = [
@@ -53,7 +55,7 @@ export default function About() {
         <div className="section-body experience-list">
           <div className="experience-entry">
             <div className="entry-heading">
-              <div className="company-identity"><div className="company-logo"><Image src="/companies/parentof.webp" alt="" width={112} height={44} /></div><div><h3>Parentof</h3><span className="experience-role">Data Analyst</span></div></div>
+              <div className="company-identity"><div className="company-logo"><Image src={parentofLogo} alt="" width={112} height={44} /></div><div><h3>Parentof</h3><span className="experience-role">Data Analyst</span></div></div>
               <p className="experience-dates"><time dateTime="2025-08">Aug 2025</time> – Present</p>
             </div>
             <p>My work grew from analysis, Excel, and Python scripts into ML pipelines, API services, and cloud deployment. The experience includes FastAPI and GCP Cloud Run / Cloud Build service work.</p>
@@ -61,7 +63,7 @@ export default function About() {
           </div>
           <div className="experience-entry">
             <div className="entry-heading">
-              <div className="company-identity"><div className="company-logo"><Image src="/companies/deloitte.png" alt="" width={112} height={44} /></div><div><h3>Deloitte</h3><span className="experience-role">Analyst</span></div></div>
+              <div className="company-identity"><div className="company-logo"><Image src={deloitteLogo} alt="" width={112} height={44} /></div><div><h3>Deloitte</h3><span className="experience-role">Analyst</span></div></div>
               <p className="experience-dates"><time dateTime="2024-08">Aug 2024</time> – <time dateTime="2025-07">Jul 2025</time></p>
             </div>
           <p>I evaluated the impact of CSR projects through Excel and data analysis: where funding had gone, which areas showed success, and whether a project met its aims. I brought the findings together in a final report for the client.</p>

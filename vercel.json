@@ -4,7 +4,7 @@
     "api/**/*.py": {
       "maxDuration": 60,
       "includeFiles": "data/index/**",
-      "excludeFiles": "{knowledge/**,scripts/**,tests/**,eval/**,review/**,src/**,node_modules/**}"
+      "excludeFiles": "{knowledge/**,scripts/**,review/**,src/**,node_modules/**}"
     }
   }
 }

@@ -39,11 +39,10 @@ The same approved notes are included in the search index. Gemini receives note t
 | `src/app/`, `src/components/` | Next.js pages and the React portfolio/chat interface |
 | `api/` | Python serverless routes for chat, status, transcription, and public notes |
 | `backend/` | Python settings, Markdown loading, index reading, retrieval, prompt, and provider requests |
-| `scripts/` | Python index build/check, provider check, and retrieval evaluation |
+| `scripts/` | Python index build/check and provider check |
 | `knowledge/` | First-person public notes reviewed for the portfolio |
 | `data/index/` | Versioned content and normalized embedding snapshots |
 | `review/` | Local embedding cache; ignored by Git and not deployed |
-| `eval/questions.jsonl` | Retrieval questions and expected source notes |
 
 The small Python backend uses `requests` for provider APIs. Settings and `.env` loading use Python's standard library.
 
@@ -54,13 +53,10 @@ npm run index:build
 npm run index:build -- --keyword-only
 npm run index:check
 npm run providers:check
-npm run eval -- --keyword-only
-npm run eval -- --limit=5
-npm run eval:answers -- --limit=3
 npm run build
 ```
 
-The keyword-only index is an offline preview. It does not contain semantic embeddings or provide hybrid search. Hybrid retrieval and generated-answer evaluation use the configured API keys and consume their quotas.
+The keyword-only index is an offline preview. It does not contain semantic embeddings or provide hybrid search. Hybrid retrieval uses the configured Gemini API and consumes its quota.
 
 ## Vercel
 
@@ -70,6 +66,20 @@ Set the same server-side environment values in the Vercel project settings. Loca
 
 The site and API are public and do not require sign-in. Provider rate limits are best-effort per function instance; shared Groq and Gemini account quotas remain the main limit. A free hosting or model tier is subject to the providers' current plan limits.
 
-## Project plan
+## Root files and local folders
 
-The first release includes the public portfolio, readable first-person notes, source-grounded hybrid chat, microphone transcription, and retrieval evaluation. Agent/tool loops remain a later optional improvement. See [PLAN.md](PLAN.md) for project decisions.
+| Location | Purpose |
+| --- | --- |
+| `.env` | Local API keys and application settings; ignored by Git |
+| `.env.example` | Settings template without real keys |
+| `package.json`, `package-lock.json` | Frontend commands and exact dependency versions |
+| `requirements.txt`, `.python-version` | Python dependencies and Vercel Python version |
+| `next.config.ts`, `tsconfig.json` | Next.js and TypeScript settings |
+| `next-env.d.ts` | Generated Next.js type declarations |
+| `vercel.json`, `.vercelignore` | Python function packaging and deployment exclusions |
+| `.gitignore` | Files Git should not track |
+| `.next/`, `tsconfig.tsbuildinfo` | Generated frontend build and type-check caches |
+| `node_modules/` | Installed frontend packages |
+| `.vercel/` | Local Vercel CLI project link and cache |
+
+Each `data/index/<version>/` folder is one saved search snapshot. `active.json` chooses the current version. Inside a snapshot, `content.json` holds the approved note text, chunks, and metadata; `vectors.f32` holds the Gemini vectors; `manifest.json` records counts, embedding settings, and checksums. Older versions are retained for rollback and are not searched alongside the active version. Never remove the active version without replacing it with a complete rebuilt index.

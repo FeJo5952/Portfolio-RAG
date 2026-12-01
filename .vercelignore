@@ -5,5 +5,4 @@
 review/
 node_modules/
 .next/
-eval/results/
 *.tsbuildinfo
