@@ -28,9 +28,9 @@ export default function About() {
         </div>
         <div className="about-intro-copy">
           <p>I’m a 22-year-old economics graduate based in Bengaluru. I’ve always been interested in finance, mathematics, and statistics, especially how they can help us understand and solve problems in everyday life.</p>
-          <p>As I was finishing my degree, I began seeing AI become part of everyday life. Tools like ChatGPT changed how I thought about learning and building things. I could explore an unfamiliar idea, understand how something worked, and start turning a question into a working solution. It made me curious about what I could build myself.</p>
-          <p>That curiosity drew me toward data science and machine learning. I wanted to understand the ideas behind these systems and learn how to use them to make useful products. What motivates me is the chance to build something that makes a task easier or has a positive impact on someone’s life.</p>
-          <p>I enjoy building things I can use myself, contributing to projects, and learning as I go. Each project gives me a reason to understand something new, try it out, and improve it. That’s how I want to keep growing: by building, asking questions, and putting what I learn into practice.</p>
+          <p>As I was in the final year of my degree between 2023 to 2024, I began seeing AI become part of everyday life. Tools like ChatGPT was quite new and it changed how I thought about learning and building things. I could explore an unfamiliar idea, understand how something worked, and start turning a question into a working solution. It made me curious about what I could build myself.</p>
+          <p>That curiosity drew me toward data science and machine learning. I wanted to understand the ideas and algorithms behind these systems and learn how to use them to make useful products. What motivates me is the chance to build something that I couldn't have done before and that makes a task easier or has a positive impact on someone’s life.</p>
+          <p>I enjoy building things I can use myself, contributing to projects, and learning as I go. Each project gives me a reason to understand something new, try it out, and improve it. That’s how I want to keep growing: by building, asking questions (shamelessly), and putting what I learn into practice.</p>
           <a className="text-link" href="https://github.com/FeJo5952" target="_blank" rel="noopener noreferrer">Find me on GitHub <span aria-hidden="true">↗</span></a>
         </div>
       </section>

@@ -116,7 +116,7 @@ export function Chat() {
       <label className="sr-only" htmlFor="question">Ask about Felix's work</label>
       <textarea id="question" rows={1} maxLength={questionLimit} value={input} onChange={(e) => setInput(e.target.value)} placeholder="What would you like to know about Felix?" disabled={busy || dictating}
         onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) { e.preventDefault(); ask(input); } }} />
-      <div className="composer-bottom"><span role="status">{voiceStatus || (busy ? "Reading the notes…" : chatReady ? "Answers with sources" : "Search preview · Browse the source notes")}</span><div className="composer-actions">
+      <div className="composer-bottom"><span role="status">{voiceStatus || (busy ? "Reading the notes…" : "Answers with sources")}</span><div className="composer-actions">
         {chatReady && <Dictation disabled={busy} onTranscript={(text) => { setInput((current) => `${current}${current.trim() ? " " : ""}${text}`.slice(0, questionLimit)); setError(""); }}
           onStatus={(status, active) => { setVoiceStatus(status); setDictating(active); }} onError={setError} />}
         {busy
