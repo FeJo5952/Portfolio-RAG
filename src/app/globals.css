@@ -218,6 +218,12 @@ a:focus-visible, button:focus-visible, textarea:focus-visible, summary:focus-vis
 .markdown pre { overflow-x: auto; background: #eaece7; padding: 16px; border-radius: 7px; font-size: 13px; }
 .markdown code { font-size: .9em; overflow-wrap: anywhere; }
 .markdown blockquote { border-left: 2px solid #9aafbd; margin-left: 0; padding-left: 18px; color: var(--muted); }
+.markdown table { display: block; width: 100%; max-width: 100%; overflow-x: auto; border-collapse: collapse; border-spacing: 0; margin: 20px 0; font-size: 14px; line-height: 1.6; scrollbar-width: thin; }
+.markdown thead { background: #e9ece8; }
+.markdown th, .markdown td { padding: 10px 12px; border: 1px solid var(--line); text-align: left; vertical-align: top; min-width: 110px; }
+.markdown th { font-size: 12px; font-weight: 600; white-space: nowrap; }
+.markdown tr:nth-child(even) td { background: #f0f0eb; }
+.markdown td p { margin: 0; }
 .message .markdown h1, .message .markdown h2, .message .markdown h3 { font-size: 18px; font-weight: 550; letter-spacing: -.2px; margin: 22px 0 10px; }
 .reading-footer { border-top: 1px solid var(--line); margin-top: 38px; padding-top: 24px; display: flex; justify-content: space-between; gap: 20px; font-size: 13px; color: var(--accent); }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
