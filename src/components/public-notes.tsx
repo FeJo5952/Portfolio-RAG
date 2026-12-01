@@ -36,5 +36,5 @@ export function PublicNote() {
   }, [params.id]);
   if (error) return <main className="reading-page"><Link className="back-link" href="/sources">← All notes</Link><h1>That note isn’t available.</h1><p>{error}</p></main>;
   if (!note) return <main className="reading-page"><p className="thinking">Loading note…</p></main>;
-  return <main className="reading-page"><Link className="back-link" href="/sources">← All notes</Link><div className="note-meta"><span>{note.category}</span><span>Reviewed {note.updated}</span></div><article><Markdown text={note.text} /></article><div className="reading-footer"><Link href="/#ask">Ask Ari about this work ↗</Link><Link href="/">Back to the portfolio</Link></div></main>;
+  return <main className="reading-page"><Link className="back-link" href="/sources">← All notes</Link><div className="note-meta"><span>{note.category}</span><span>Reviewed {note.updated}</span></div><article><Markdown text={note.text} /></article><div className="reading-footer"><Link href="/#ask">Ask Ditto about this work ↗</Link><Link href="/">Back to the portfolio</Link></div></main>;
 }

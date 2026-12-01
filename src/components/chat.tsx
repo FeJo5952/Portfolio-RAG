@@ -85,11 +85,11 @@ export function Chat() {
     </button></div>}
     <div className="conversation" role="log" aria-live="polite" aria-relevant="additions text">
       <div className="chat-welcome">
-        <h1>Hi, I’m Ari<span className="accent">.</span></h1>
+        <h1>Hi, I am <span className="accent">Ditto</span><span className="greeting-dots" aria-hidden="true">....</span></h1>
         <p>Felix’s personal AI assistant · Ask me about his work, projects, and interests.</p>
       </div>
       {messages.map((message, i) => <div className={`message ${message.role}`} key={i}>
-        <span className="message-label">{message.role === "user" ? "You" : "Assistant"}</span>
+        <span className="message-label">{message.role === "user" ? "You" : "Ditto"}</span>
         {message.content ? <Markdown text={message.content} sources={message.sources} /> : !message.error && <span className="thinking">Looking through the notes<span>…</span></span>}
         {!!message.sources?.length && <details className="sources"><summary>Read the sources <span>{new Set(message.sources.map((s) => s.id)).size}</span></summary>
           {message.sources.map((source, number) => <a className="source-link" href={`/sources/${source.id}`} key={`${source.id}-${number}`} target="_blank" rel="noopener noreferrer"><span>S{number + 1}</span><div><strong>{source.title}</strong><small>{source.section}</small></div><span aria-hidden="true">↗</span></a>)}
@@ -100,7 +100,7 @@ export function Chat() {
     {error && <div className="chat-error" role="alert">{error}</div>}
     <form className="composer" onSubmit={(e) => { e.preventDefault(); ask(input); }}>
       <label className="sr-only" htmlFor="question">Ask about Felix's work</label>
-      <textarea id="question" rows={2} maxLength={questionLimit} value={input} onChange={(e) => setInput(e.target.value)} placeholder="Try “What inspired his football dashboard?” — or just say hello." disabled={busy || dictating}
+      <textarea id="question" rows={1} maxLength={questionLimit} value={input} onChange={(e) => setInput(e.target.value)} placeholder="What would you like to know about Felix?" disabled={busy || dictating}
         onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) { e.preventDefault(); ask(input); } }} />
       <div className="composer-bottom"><span role="status">{voiceStatus || (busy ? "Reading the notes…" : chatReady ? "Answers with sources · Follow-ups welcome" : "Search preview · Browse the source notes")}</span><div className="composer-actions">
         {chatReady && <Dictation disabled={busy} onTranscript={(text) => { setInput((current) => `${current}${current.trim() ? " " : ""}${text}`.slice(0, questionLimit)); setError(""); }}
