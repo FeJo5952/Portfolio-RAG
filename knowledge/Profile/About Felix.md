@@ -14,7 +14,7 @@ updated: 2026-12-01
 - **LinkedIn:** [linkedin.com/in/felixjohn5952](https://www.linkedin.com/in/felixjohn5952/)
 - **GitHub:** [github.com/FeJo5952](https://github.com/FeJo5952)
 - **Résumé / CV:** [View or download my résumé on Google Drive](https://drive.google.com/file/d/1tu847yYp_X7SnOcKzrN2p5CG7xVhMFw7/view?usp=drive_link)
-- **Age:** 22 (as of December 2026)
+- **Age:** 23 (as of December 2026)
 - **Current location:** Bengaluru (Bangalore), India
 
 If you would like to contact me about my work, projects, or job opportunities, you can email me or connect with me on LinkedIn. You can explore my public repositories on GitHub. These are my public professional contact details; I do not publish my phone number here.
@@ -27,7 +27,7 @@ I studied BA Economics (Honours) at Christ University in Bengaluru from 2021 to 
 
 At Sainik School Kazhakootam, I studied Physics, Chemistry, Mathematics, and Computer Science at senior-secondary level. This tells you what I studied at school; it does not establish where I was born.
 
-I am a 22-year-old man living in Bengaluru, India. This age is current as of December 2026.
+I am a 23-year-old man living in Bengaluru, India. This age is current as of December 2026.
 
 ## Why I moved into data science and machine learning
 

@@ -27,7 +27,7 @@ export default function About() {
           <a className="resume-link" href="https://drive.google.com/file/d/1tu847yYp_X7SnOcKzrN2p5CG7xVhMFw7/view?usp=drive_link" target="_blank" rel="noopener noreferrer" title="Open my résumé in Google Drive to view or download it">Download résumé <span aria-hidden="true">↗</span></a>
         </div>
         <div className="about-intro-copy">
-          <p>I’m a 22-year-old economics graduate based in Bengaluru. I’ve always been interested in finance, mathematics, and statistics, especially how they can help us understand and solve problems in everyday life.</p>
+          <p>I’m a 23-year-old economics graduate based in Bengaluru. I’ve always been interested in finance, mathematics, and statistics, especially how they can help us understand and solve problems in everyday life.</p>
           <p>As I was in the final year of my degree between 2023 to 2024, I began seeing AI become part of everyday life. Tools like ChatGPT was quite new and it changed how I thought about learning and building things. I could explore an unfamiliar idea, understand how something worked, and start turning a question into a working solution. It made me curious about what I could build myself.</p>
           <p>That curiosity drew me toward data science and machine learning. I wanted to understand the ideas and algorithms behind these systems and learn how to use them to make useful products. What motivates me is the chance to build something that I couldn't have done before and that makes a task easier or has a positive impact on someone’s life.</p>
           <p>I enjoy building things I can use myself, contributing to projects, and learning as I go. Each project gives me a reason to understand something new, try it out, and improve it. That’s how I want to keep growing: by building, asking questions (shamelessly), and putting what I learn into practice.</p>
@@ -43,7 +43,7 @@ export default function About() {
           <p>I’m currently pursuing the IIT Madras Diploma in Data Science, expected to finish around May 2027. Relevant coursework includes mathematics, statistics, business data management, machine learning foundations, techniques, and practice.</p>
           <p>My economics degree gave me a foundation in economic analysis.</p>
           <h3 className="content-heading">Beyond study</h3>
-          <p>I’m 22 and based in Bengaluru. Outside work and study, I play football and sometimes guitar.</p>
+          <p>I’m 23 and based in Bengaluru. Outside work and study, I play football and sometimes guitar.</p>
           <p>Alongside formal study, I build projects and contribute to open source. This portfolio brings together those projects and selected learning notes, with the evidence and limitations available to read.</p>
         </div>
       </section>
