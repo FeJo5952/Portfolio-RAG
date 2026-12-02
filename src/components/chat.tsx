@@ -67,8 +67,14 @@ export function Chat() {
       const response = await fetch("/api/chat", { method: "POST", headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ messages: conversation }), signal: abort.current.signal });
       if (!response.ok) {
-        const data = await response.json() as { error?: string };
-        throw new Error(data.error || "The request couldn't be completed.");
+        let message = "Ditto is unavailable right now. Please try again shortly.";
+        if (response.headers.get("content-type")?.includes("application/json")) {
+          try {
+            const data = await response.json() as { error?: unknown };
+            if (typeof data.error === "string" && data.error.trim()) message = data.error;
+          } catch { /* Keep the friendly message if the server response is invalid. */ }
+        }
+        throw new Error(message);
       }
       if (!response.body) throw new Error("The answer couldn't be loaded.");
       const reader = response.body.getReader();
@@ -83,7 +89,9 @@ export function Chat() {
           if (done && pending) lines.push(pending);
           for (const line of lines) {
             if (!line.startsWith("data:")) continue;
-            const data = JSON.parse(line.slice(5).trim()) as { type: string; text?: string; sources?: PublicSource[]; message?: string };
+            let data: { type: string; text?: string; sources?: PublicSource[]; message?: string };
+            try { data = JSON.parse(line.slice(5).trim()); }
+            catch { throw new Error("Ditto's response was interrupted. Please try again."); }
             if (data.type === "error") throw new Error(data.message || "The answer was interrupted.");
             if (data.type === "done") completed = true;
             if (data.type === "sources" || data.type === "delta") {
@@ -97,7 +105,7 @@ export function Chat() {
         setRetryConversation(null);
       } finally { await reader.cancel().catch(() => {}); reader.releaseLock(); }
     } catch (caught) {
-      const message = caught instanceof Error && caught.name === "AbortError" ? "Response stopped." : caught instanceof Error ? caught.message : "Please try again.";
+      const message = caught instanceof Error && caught.name === "AbortError" ? "Response stopped." : caught instanceof TypeError ? "Couldn't connect to Ditto. Please check your connection and try again." : caught instanceof Error ? caught.message : "Something went wrong. Please try again.";
       setError(message);
       setMessages((current) => current.map((item, i) => i === current.length - 1 ? { ...item, error: message } : item));
     } finally { setBusy(false); abort.current = null; }

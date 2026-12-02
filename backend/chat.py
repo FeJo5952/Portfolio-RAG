@@ -29,7 +29,7 @@ def validate_messages(value):
 
 def search_question(messages):
     question = messages[-1]["content"]
-    earlier = [message["content"] for message in messages[:-1] if message["role"] == "user"][-2:]
+    earlier = [message["content"] for message in messages[:-1] if message["role"] == "user"][-3:]
     return "\n".join(earlier + (["Current question: " + question] if earlier else [question]))
 
 

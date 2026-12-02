@@ -42,4 +42,4 @@ MAX_HISTORY_MESSAGES = 6  # Maximum previous messages sent with a question.
 MAX_HISTORY_CHARS = 2500  # Maximum combined characters in earlier messages.
 MAX_COMPLETION_TOKENS = 1200  # Maximum tokens generated for an answer.
 PROVIDER_TIMEOUT_SECONDS = 45  # Maximum wait for provider network operations.
-REQUESTS_PER_MINUTE = 4  # Best-effort per-instance limit for each visitor.
+REQUESTS_PER_MINUTE = 10  # Best-effort per-instance limit for each visitor.
