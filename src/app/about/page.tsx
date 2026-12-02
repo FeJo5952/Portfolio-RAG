@@ -40,20 +40,24 @@ export default function About() {
       <hr className="about-divider" />
       <section className="about-section" aria-labelledby="background-title">
         <div className="section-heading"><p className="eyebrow">01 / Background</p><h2 id="background-title">Economics, then data science.</h2></div>
+        <div className="section-cards">
         <div className="section-body">
           <h3 className="content-heading">Education &amp; background</h3>
           <p>I completed a BA Economics (Honours) at Christ University, Bengaluru, from 2021 to 2024. Before that, I studied Physics, Chemistry, Mathematics, and Computer Science at Sainik School Kazhakootam.</p>
           <p>I’m currently pursuing the IIT Madras Diploma in Data Science, expected to finish around May 2027. Relevant coursework includes mathematics, statistics, business data management, machine learning foundations, techniques, and practice.</p>
           <p>My economics degree gave me a foundation in economic analysis.</p>
+        </div>
+        <div className="section-body">
           <h3 className="content-heading">Beyond study</h3>
           <p>I’m 23 and based in Bengaluru. Outside work and study, I play football and sometimes guitar.</p>
           <p>Alongside formal study, I build projects and contribute to open source. This portfolio brings together those projects and selected learning notes, with the evidence and limitations available to read.</p>
         </div>
+        </div>
       </section>
       <section className="about-section" aria-labelledby="experience-title">
         <div className="section-heading"><p className="eyebrow">02 / Experience</p><h2 id="experience-title">From analysis to implementation.</h2></div>
-        <div className="section-body experience-list">
-          <div className="experience-entry">
+        <div className="section-cards">
+          <div className="section-body experience-entry">
             <div className="entry-heading">
               <div className="company-identity"><div className="company-logo"><Image src={parentofLogo} alt="" width={112} height={44} /></div><div><h3>Parentof</h3><span className="experience-role">Data Analyst</span></div></div>
               <p className="experience-dates"><time dateTime="2025-08">Aug 2025</time> – Present</p>
@@ -61,7 +65,7 @@ export default function About() {
             <p>My work grew from analysis, Excel, and Python scripts into ML pipelines, API services, and cloud deployment. The experience includes FastAPI and GCP Cloud Run / Cloud Build service work.</p>
             <p>I also worked on an XGBoost recommendation system that was deployed and qualitatively evaluated against coaches’ expectations.</p>
           </div>
-          <div className="experience-entry">
+          <div className="section-body experience-entry">
             <div className="entry-heading">
               <div className="company-identity"><div className="company-logo"><Image src={deloitteLogo} alt="" width={112} height={44} /></div><div><h3>Deloitte</h3><span className="experience-role">Analyst</span></div></div>
               <p className="experience-dates"><time dateTime="2024-08">Aug 2024</time> – <time dateTime="2025-07">Jul 2025</time></p>
@@ -72,8 +76,8 @@ export default function About() {
       </section>
       <section className="about-section work-section" id="work" aria-labelledby="work-title">
         <div className="section-heading"><p className="eyebrow">03 / Selected work</p><h2 id="work-title">A few things I’ve built.</h2></div>
-        <div className="section-body project-list">
-          {projects.map((project, i) => <article className="project" key={project.file}>
+        <div className="section-cards">
+          {projects.map((project, i) => <article className="section-body project" key={project.file}>
             <div className="project-topline"><span className="project-number">0{i + 1}</span><span className="tiny-label">{project.category}</span></div>
             <h3><a href={project.url} target="_blank" rel="noopener noreferrer">{project.title}<span className="project-arrow" aria-hidden="true"> ↗</span></a></h3><p>{project.description}</p>
             <div className="tags">{project.tags.map((tag) => <span key={tag}>{tag}</span>)}</div>
@@ -82,22 +86,19 @@ export default function About() {
       </section>
       <section className="about-section" aria-labelledby="contributions-title">
         <div className="section-heading"><p className="eyebrow">04 / Open source</p><h2 id="contributions-title">Working in an existing codebase.</h2></div>
-        <div className="section-body">
-          <p>I contributed two merged changes to the Python <strong>icalendar</strong> library, improving enum lookup and fixing a serialization bug. Both changes include tests and documentation.</p>
-          <div className="contribution-grid">
-            <article className="project">
+        <div className="section-cards">
+            <article className="section-body project">
               <span className="tiny-label">Python icalendar, Merged</span>
               <h3><a href="https://github.com/collective/icalendar/pull/1933" target="_blank" rel="noopener noreferrer">PR #1933 <span className="project-arrow" aria-hidden="true">↗</span></a></h3>
               <p>I added a case-insensitive enum lookup with a configurable default, type hints, tests, and documentation.</p>
               <a className="text-link" href="https://github.com/collective/icalendar/issues/1921" target="_blank" rel="noopener noreferrer">Issue #1921 <span aria-hidden="true">↗</span></a>
             </article>
-            <article className="project">
+            <article className="section-body project">
               <span className="tiny-label">Python icalendar, Merged</span>
               <h3><a href="https://github.com/collective/icalendar/pull/1961" target="_blank" rel="noopener noreferrer">PR #1961 <span className="project-arrow" aria-hidden="true">↗</span></a></h3>
               <p>I fixed enum members failing to round-trip through pickle when their names differed from their values, and added regression tests.</p>
               <a className="text-link" href="https://github.com/collective/icalendar/issues/1960" target="_blank" rel="noopener noreferrer">Issue #1960 <span aria-hidden="true">↗</span></a>
             </article>
-          </div>
         </div>
       </section>
       <section className="about-section" aria-labelledby="tools-title">
@@ -105,11 +106,11 @@ export default function About() {
         <div className="section-body">
           <p>These tools appear across my work, projects, and coursework. My experience varies by topic, and I’m continuing to deepen it.</p>
           <dl className="tool-list">
-            <div><dt>Analysis</dt><dd>Python, SQL, pandas, NumPy, seaborn, Excel, Plotly</dd></div>
-            <div><dt>Machine learning</dt><dd>scikit-learn, XGBoost, LightGBM, CatBoost</dd></div>
-            <div><dt>Applications</dt><dd>FastAPI, Streamlit, GCP Cloud Run, Cloud Build</dd></div>
-            <div><dt>Retrieval</dt><dd>Embeddings, BM25, hybrid search, Ollama, ChromaDB</dd></div>
-            <div><dt>Engineering</dt><dd>Git, FastAPI, Next.js</dd></div>
+            <div><dt>Analysis</dt><dd className="tags">{["Python", "SQL", "pandas", "NumPy", "seaborn", "Excel", "Plotly"].map((tool) => <span key={tool}>{tool}</span>)}</dd></div>
+            <div><dt>Machine learning</dt><dd className="tags">{["scikit-learn", "XGBoost", "LightGBM", "CatBoost"].map((tool) => <span key={tool}>{tool}</span>)}</dd></div>
+            <div><dt>Applications</dt><dd className="tags">{["FastAPI", "Streamlit", "GCP Cloud Run", "Cloud Build"].map((tool) => <span key={tool}>{tool}</span>)}</dd></div>
+            <div><dt>Retrieval</dt><dd className="tags">{["Embeddings", "BM25", "hybrid search", "Ollama", "ChromaDB"].map((tool) => <span key={tool}>{tool}</span>)}</dd></div>
+            <div><dt>Engineering</dt><dd className="tags">{["Git", "FastAPI", "Next.js"].map((tool) => <span key={tool}>{tool}</span>)}</dd></div>
           </dl>
           <p>I’m interested in building machine-learning systems and AI products, understanding how algorithms work, and growing toward my ambition of becoming a top machine-learning or AI engineer.</p>
         </div>
