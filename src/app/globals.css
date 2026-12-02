@@ -131,8 +131,8 @@ a:focus-visible, button:focus-visible, textarea:focus-visible, summary:focus-vis
 .send:hover:not(:disabled) { background: var(--accent-hover); }
 .send svg { width: 21px; height: 21px; }
 .send:disabled { background: #b8c1c7; opacity: .8; }
-.suggestions { margin: 21px 8px 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; }
-.suggestions button { background: transparent; color: var(--ink); border: 1px solid var(--accent); border-radius: 7px; padding: 7px 12px; display: flex; align-items: center; gap: 17px; font-size: 12px; }
+.suggestions { margin: 21px 8px 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.suggestions button { background: transparent; color: var(--ink); border: 1px solid var(--accent); border-radius: 7px; padding: 12px 14px; display: flex; align-items: center; justify-content: space-between; gap: 17px; font-size: 13px; text-align: left; }
 .suggestions button:hover { border-color: var(--accent-hover); background: #e8efe4; color: var(--accent-hover); }
 .suggestions button span { font-size: 11px; color: var(--accent); }
 .chat-error { flex: none; margin: 0 8px 12px; padding: 10px 14px; border-radius: 8px; font-size: 13px; background: #ece6df; color: #70574a; display: flex; align-items: center; justify-content: space-between; gap: 12px; }

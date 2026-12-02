@@ -7,10 +7,10 @@ type PublicSource = { id: string; title: string; category: string; section: stri
 
 type Message = ChatMessage & { sources?: PublicSource[]; error?: string };
 const suggestions = [
-  { label: "Experience", question: "What has Felix worked on?" },
-  { label: "Projects", question: "Tell me about the projects Felix has built." },
-  { label: "Open source", question: "Tell me about his open-source contributions." },
-  { label: "Python & ML", question: "How has Felix used Python and machine learning?" },
+  "What projects has Felix worked on?",
+  "What are Felix's open-source contributions?",
+  "What experience does Felix have?",
+  "Can I see Felix's resume?",
 ];
 
 function SourceList({ sources }: { sources: PublicSource[] }) {
@@ -140,6 +140,6 @@ export function Chat() {
         ? <button type="button" className="send" onClick={() => abort.current?.abort()}>Stop</button>
         : <button className="send" type="submit" disabled={!input.trim() || dictating || Array.from(input).length > questionLimit} aria-label="Send message"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg></button>}</div></div>
     </form>
-    {!messages.length && <div className="suggestions" aria-label="Suggested questions">{suggestions.map(({ label, question }) => <button key={label} disabled={busy || dictating} onClick={() => ask(question)}>{label}<span aria-hidden="true">↗</span></button>)}</div>}
+    {!messages.length && <div className="suggestions" aria-label="Suggested questions">{suggestions.map((question) => <button type="button" key={question} disabled={busy || dictating} onClick={() => ask(question)}>{question}<span aria-hidden="true">↗</span></button>)}</div>}
   </section>;
 }
