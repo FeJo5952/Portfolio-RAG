@@ -37,6 +37,7 @@ export function Chat() {
   const [input, setInput] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
+  const [retryConversation, setRetryConversation] = useState<ChatMessage[] | null>(null);
   const [dictating, setDictating] = useState(false);
   const [voiceStatus, setVoiceStatus] = useState("");
   const abort = useRef<AbortController | null>(null);
@@ -51,12 +52,16 @@ export function Chat() {
     }).catch(() => setChatReady(false));
   }, []);
 
-  async function ask(question: string) {
+  async function ask(question: string, retry = false) {
     if (busy || dictating || !question.trim() || Array.from(question).length > questionLimit) return;
-    const conversation = [...messages.filter((m) => !!m.content && !m.error).map(({ role, content }) => ({ role, content })).slice(-historyLimit),
+    const conversation = retry && retryConversation ? retryConversation : [...messages.filter((m) => !!m.content && !m.error).map(({ role, content }) => ({ role, content })).slice(-historyLimit),
       { role: "user" as const, content: question.trim() }];
-    setMessages((current) => [...current, { role: "user", content: question.trim() }, { role: "assistant", content: "" }]);
-    setInput(""); setError(""); setBusy(true);
+    setMessages((current) => retry
+      ? [...current.slice(0, -1), { role: "assistant", content: "" }]
+      : [...current, { role: "user", content: question.trim() }, { role: "assistant", content: "" }]);
+    setRetryConversation(conversation);
+    if (!retry) setInput("");
+    setError(""); setBusy(true);
     abort.current = new AbortController();
     try {
       const response = await fetch("/api/chat", { method: "POST", headers: { "Content-Type": "application/json" },
@@ -69,6 +74,7 @@ export function Chat() {
       const reader = response.body.getReader();
       const decoder = new TextDecoder();
       let pending = "";
+      let completed = false;
       try {
         while (true) {
           const { done, value } = await reader.read();
@@ -79,6 +85,7 @@ export function Chat() {
             if (!line.startsWith("data:")) continue;
             const data = JSON.parse(line.slice(5).trim()) as { type: string; text?: string; sources?: PublicSource[]; message?: string };
             if (data.type === "error") throw new Error(data.message || "The answer was interrupted.");
+            if (data.type === "done") completed = true;
             if (data.type === "sources" || data.type === "delta") {
               setMessages((current) => current.map((message, i) => i === current.length - 1
                 ? { ...message, ...(data.sources ? { sources: data.sources } : {}), content: message.content + (data.text || "") } : message));
@@ -86,6 +93,8 @@ export function Chat() {
           }
           if (done) break;
         }
+        if (!completed) throw new Error("The answer was interrupted. Please try again.");
+        setRetryConversation(null);
       } finally { await reader.cancel().catch(() => {}); reader.releaseLock(); }
     } catch (caught) {
       const message = caught instanceof Error && caught.name === "AbortError" ? "Response stopped." : caught instanceof Error ? caught.message : "Please try again.";
@@ -95,7 +104,7 @@ export function Chat() {
   }
 
   return <section className="chat-panel" data-empty={!messages.length} id="ask" aria-label="Felix's AI assistant">
-    {!!messages.length && <div className="chat-controls"><button className="icon-button new-chat" aria-label="New chat" title="New chat" disabled={busy || dictating} onClick={() => { setMessages([]); setInput(""); setError(""); }}>
+    {!!messages.length && <div className="chat-controls"><button className="icon-button new-chat" aria-label="New chat" title="New chat" disabled={busy || dictating} onClick={() => { setMessages([]); setInput(""); setError(""); setRetryConversation(null); }}>
       <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4H5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-7M15.5 3.5a2.12 2.12 0 0 1 3 3L11 14l-4 1 1-4 7.5-7.5Z" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg>
       <span className="icon-tooltip" aria-hidden="true">New chat</span>
     </button></div>}
@@ -111,7 +120,7 @@ export function Chat() {
       </div>)}
       <div ref={bottom} />
     </div>
-    {error && <div className="chat-error" role="alert">{error}</div>}
+    {error && <div className="chat-error" role="alert"><span>{error}</span>{retryConversation && <button type="button" disabled={busy || dictating} onClick={() => ask(retryConversation[retryConversation.length - 1].content, true)}>Retry</button>}</div>}
     <form className="composer" onSubmit={(e) => { e.preventDefault(); ask(input); }}>
       <label className="sr-only" htmlFor="question">Ask about Felix's work</label>
       <textarea id="question" rows={1} value={input} onChange={(e) => setInput(e.target.value)} placeholder="What would you like to know about Felix?" disabled={busy || dictating} aria-invalid={Array.from(input).length > questionLimit} aria-describedby={Array.from(input).length > questionLimit ? "question-limit" : undefined}
