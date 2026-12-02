@@ -150,6 +150,7 @@ a:focus-visible, button:focus-visible, textarea:focus-visible, summary:focus-vis
 .text-link { display: inline-flex; align-items: center; gap: 15px; font-size: 13px; color: var(--accent); text-decoration: none; }
 .text-link:hover { text-decoration: underline; }
 .about-intro-copy .text-link { margin-top: 6px; }
+.about-contact { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 28px; }
 .about-section { display: grid; grid-template-columns: minmax(190px, 0.78fr) minmax(0, 2.22fr); gap: 48px; align-items: start; padding: 24px 0; border-bottom: 1px solid var(--line); scroll-margin-top: 105px; }
 .about-section:first-of-type { padding-top: 0; }
 .about-section:last-child { border-bottom: 0; }

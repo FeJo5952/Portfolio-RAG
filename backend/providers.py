@@ -33,7 +33,7 @@ def embed(text, task, title=None):
     except requests.RequestException as error:
         raise ProviderError(503, "The embedding service could not complete the request.") from error
     if not response.ok:
-        message = "The embedding service's free allowance is temporarily exhausted. Please try again later." if response.status_code == 429 else "The embedding service could not complete the request."
+        message = "The embedding service is temporarily rate limited. Please wait a little and try again." if response.status_code == 429 else "The embedding service couldn't complete the request. Please try again shortly."
         raise ProviderError(response.status_code, message)
     values = response.json().get("embedding", {}).get("values", [])
     if len(values) != config.EMBED_DIMENSIONS:
@@ -65,7 +65,7 @@ def chat_request(messages, system):
     except requests.RequestException as error:
         raise ProviderError(503, "The answer service could not complete the request.") from error
     if not response.ok:
-        message = "The answer service's free allowance is temporarily exhausted. Please try again later." if response.status_code == 429 else "The answer service could not complete the request."
+        message = "The answer service is temporarily rate limited. Please wait a little and try again." if response.status_code == 429 else "The answer service couldn't complete the request. Please try again shortly."
         status = response.status_code
         response.close()
         raise ProviderError(status, message)

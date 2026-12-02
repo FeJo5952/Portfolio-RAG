@@ -46,7 +46,11 @@ export default function About() {
           <p>As I was in the final year of my degree between 2023 to 2024, I began seeing AI become part of everyday life. Tools like ChatGPT was quite new and it changed how I thought about learning and building things. I could explore an unfamiliar idea, understand how something worked, and start turning a question into a working solution. It made me curious about what I could build myself.</p>
           <p>That curiosity drew me toward data science and machine learning. I wanted to understand the ideas and algorithms behind these systems and learn how to use them to make useful products. What motivates me is the chance to build something that I couldn't have done before and that makes a task easier or has a positive impact on someone’s life.</p>
           <p>I enjoy building things I can use myself, contributing to projects, and learning as I go. Each project gives me a reason to understand something new, try it out, and improve it. That’s how I want to keep growing: by building, asking questions (shamelessly), and putting what I learn into practice.</p>
-          <a className="text-link" href="https://github.com/FeJo5952" target="_blank" rel="noopener noreferrer">Find me on GitHub <span aria-hidden="true">↗</span></a>
+          <div className="about-contact" aria-label="Contact and profiles">
+            <a className="text-link" href="mailto:felixjohn5952@gmail.com">Email <span aria-hidden="true">↗</span></a>
+            <a className="text-link" href="https://www.linkedin.com/in/felixjohn5952/" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
+            <a className="text-link" href="https://github.com/FeJo5952" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+          </div>
         </div>
       </section>
       <hr className="about-divider" />
