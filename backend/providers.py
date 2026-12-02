@@ -38,10 +38,9 @@ def embed(text, task, title=None):
     values = response.json().get("embedding", {}).get("values", [])
     if len(values) != config.EMBED_DIMENSIONS:
         raise ProviderError(502, "The embedding service returned an unexpected vector.")
-    length = math.sqrt(sum(value * value for value in values))
-    if not length or any(not math.isfinite(value) for value in values):
+    if not any(values) or any(not math.isfinite(value) for value in values):
         raise ProviderError(502, "The embedding service returned an invalid vector.")
-    return [value / length for value in values]
+    return values
 
 
 def chat_request(messages, system):

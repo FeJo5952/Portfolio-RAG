@@ -9,7 +9,6 @@ Use Node.js 22 or newer and Python 3.12 or newer. Copy `.env.example` to `.env` 
 ```powershell
 npm install
 python -m pip install -r requirements.txt
-npm run providers:check
 npm run index:build
 npm run dev
 ```
@@ -20,11 +19,11 @@ The microphone records a short clip and sends it to the Python transcription fun
 
 ## How the index works
 
-The Markdown notes in `knowledge/` are the approved source collection. Run `npm run index:build` to execute `scripts/build_index.py`. Python reads and chunks the notes, gets Gemini embeddings for changed chunks, and writes a versioned snapshot under `data/`. Unchanged embeddings are reused from the active index where possible. Build the index again after any Markdown change.
+The Markdown notes in `knowledge/` are the approved source collection. Run `npm run index:build` to execute `scripts/build_index.py`. Python reads and chunks the notes, gets Gemini embeddings for changed chunks, and writes the index to `index/`. Unchanged embeddings are reused from the existing index where possible. Build the index again after any Markdown change.
 
-The deployed assistant uses the index snapshot included in that deployment. A Vercel redeploy does **not** re-embed or ingest notes automatically. The deployment build only runs `scripts/check_index.py`, which checks that the committed index matches the committed notes and settings. Update notes, run `npm run index:build`, review the new snapshot, then commit and push both the notes and index. Vercel's automatic deployment will use that snapshot.
+The deployed assistant uses the index included in that deployment. A Vercel redeploy does **not** re-embed or ingest notes automatically, and the build does not check whether the notes and index match. Update notes, run `npm run index:build`, then commit and push both the notes and index. Vercel's automatic deployment will use that index.
 
-Search combines Gemini vector similarity with BM25 keyword search. Reciprocal rank fusion combines the two rankings. The Python API loads the small versioned index into memory. This is a file-backed vector index, not a hosted ChromaDB service.
+Search combines Gemini vector similarity with BM25 keyword search. The index builder tokenizes the chunks and prepares a rank-bm25 object in `index/bm25.pkl`. The Python API loads this saved object and tokenizes each question before searching. Reciprocal rank fusion combines the two rankings. The index is loaded into memory. Only load BM25 files built by this project from trusted notes.
 
 ## Public notes
 
@@ -39,19 +38,17 @@ The same approved notes are included in the search index. Gemini receives note t
 | `src/app/`, `src/components/` | Next.js pages and the React portfolio/chat interface |
 | `api/` | Python serverless routes for chat, status, transcription, and public notes |
 | `backend/` | Python settings, Markdown loading, index reading, retrieval, prompt, and provider requests |
-| `scripts/` | Python index build/check and provider check |
+| `scripts/` | Python index builder |
 | `knowledge/` | First-person public notes reviewed for the portfolio |
-| `data/` | Versioned content and normalized embedding snapshots |
+| `index/` | Content, embeddings, and index metadata |
 
-The small Python backend uses `requests` for provider APIs. Settings and `.env` loading use Python's standard library.
+The Python backend uses `requests` for provider APIs, scikit-learn for cosine similarity, and rank-bm25 for keyword search. Settings and `.env` loading use Python's standard library.
 
 ## Local commands
 
 ```powershell
 npm run index:build
 npm run index:build -- --keyword-only
-npm run index:check
-npm run providers:check
 npm run build
 ```
 
@@ -59,9 +56,9 @@ The keyword-only index is an offline preview. Chat requires a Gemini index and b
 
 ## Vercel
 
-Deploy this project root with Vercel's Next.js framework preset. The root `api/*.py` files are Python Functions; `requirements.txt` installs their small runtime dependencies, and `.python-version` selects Python 3.12. Vercel supports Python Functions and streaming responses alongside the Next.js frontend. The `vercel.json` file includes the versioned index with those functions.
+Deploy this project root with Vercel's Next.js framework preset. The root `api/*.py` files are Python Functions; `requirements.txt` installs their small runtime dependencies, and `.python-version` selects Python 3.12. Vercel supports Python Functions and streaming responses alongside the Next.js frontend. The `vercel.json` file includes the index with those functions.
 
-Set the same server-side environment values in the Vercel project settings. Local `.env` values are not uploaded. The index location is `data/`. The Vercel build validates the packaged index but does not call Gemini to rebuild it.
+Set the same server-side environment values in the Vercel project settings. Local `.env` values are not uploaded. The index location is `index/`. The Vercel build does not call Gemini to rebuild it.
 
 The site and API are public and do not require sign-in. Provider rate limits are best-effort per function instance; shared Groq and Gemini account quotas remain the main limit. A free hosting or model tier is subject to the providers' current plan limits.
 
@@ -81,4 +78,4 @@ The site and API are public and do not require sign-in. Provider rate limits are
 | `node_modules/` | Installed frontend packages |
 | `.vercel/` | Local Vercel CLI project link and cache |
 
-Each `data/<version>/` folder is one saved search snapshot. `active.json` chooses the current version. Inside a snapshot, `content.json` holds the approved note text, chunks, and metadata; `vectors.f32` holds the Gemini vectors; `manifest.json` records counts, embedding settings, and checksums. Older versions are retained for rollback and are not searched alongside the active version. Never remove the active version without replacing it with a complete rebuilt index.
+`index/content.json` holds the approved note text, chunks, and metadata; `vectors.f32` holds the Gemini vectors; `bm25.pkl` holds the prepared keyword-search object; `manifest.json` records counts, embedding settings, and checksums. Only the current index is kept in the working directory. Previous committed versions can be found in Git history.

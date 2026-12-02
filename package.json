@@ -4,12 +4,10 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "python scripts/check_index.py && next build",
+    "build": "next build",
     "start": "next start",
     "typecheck": "tsc --noEmit",
-    "index:build": "python scripts/build_index.py",
-    "index:check": "python scripts/check_index.py",
-    "providers:check": "python scripts/check_providers.py"
+    "index:build": "python scripts/build_index.py"
   },
   "dependencies": {
     "@fontsource-variable/instrument-sans": "^5.3.0",

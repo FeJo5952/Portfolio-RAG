@@ -3,7 +3,7 @@
   "functions": {
     "api/**/*.py": {
       "maxDuration": 60,
-      "includeFiles": "data/**",
+      "includeFiles": "index/**",
       "excludeFiles": "{knowledge/**,scripts/**,review/**,src/**,node_modules/**}"
     }
   }

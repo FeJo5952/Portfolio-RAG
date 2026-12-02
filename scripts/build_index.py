@@ -1,8 +1,9 @@
-"""Build a local, versioned search index from the approved Markdown notes."""
+"""Build a local search index from the approved Markdown notes."""
 
 import argparse
 import json
 import os
+import pickle
 import struct
 import sys
 import time
@@ -11,7 +12,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from backend import config
-from backend.index import load_index
+from backend.index import STOPWORDS, TOKEN_PATTERN, build_keyword_index, load_index
 from backend.knowledge import all_chunks, corpus_hash, read_notes, sha256
 from backend.providers import ProviderError, embed
 
@@ -30,19 +31,22 @@ def main():
     embedding = None if args.keyword_only else {
         "model": config.EMBED_MODEL,
         "dimensions": config.EMBED_DIMENSIONS,
-        "normalized": True,
         "documentTask": "RETRIEVAL_DOCUMENT",
         "queryTask": "RETRIEVAL_QUERY",
     }
     corpus = corpus_hash(notes)
-    version_bits = compact_json({"corpus": corpus, "embedding": embedding, "size": config.CHUNK_SIZE, "overlap": config.CHUNK_OVERLAP})
+    version_bits = compact_json({"corpus": corpus, "embedding": embedding, "size": config.CHUNK_SIZE, "overlap": config.CHUNK_OVERLAP, "stopwords": sorted(STOPWORDS), "tokenPattern": TOKEN_PATTERN, "keywordModel": "rank-bm25-0.2.2"})
     suffix = "keyword" if args.keyword_only else "gemini"
     version = sha256(version_bits.encode())[:16] + "-" + suffix
 
-    cache = {}  # Reuse unchanged vectors from the active index.
+    cache = {}  # Reuse unchanged vectors from the current index.
     try:
         previous = load_index()
-        if previous["manifest"]["embedding"] == embedding:
+        previous_embedding = previous["manifest"]["embedding"]
+        # Older indexes normalized vectors, which cosine similarity also accepts.
+        if previous_embedding:
+            previous_embedding = {key: value for key, value in previous_embedding.items() if key != "normalized"}
+        if previous_embedding == embedding and embedding:
             for row, chunk in enumerate(previous["chunks"]):
                 cache[chunk["id"]] = previous["vectors"][row]
     except Exception:
@@ -73,7 +77,8 @@ def main():
             if position % 10 == 0 or position == len(chunks):
                 print(f"Prepared {position}/{len(chunks)} chunks ({reused} reused).")
 
-    content = compact_json({"sources": notes, "chunks": chunks}).encode("utf-8")
+    bm25_raw = pickle.dumps(build_keyword_index(chunks))
+    content = (json.dumps({"sources": notes, "chunks": chunks}, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
     vectors_raw = b"".join(struct.pack("<f", value) for vector in vectors for value in vector)
     manifest = {
         "schema": 1,
@@ -84,33 +89,27 @@ def main():
         "chunkCount": len(chunks),
         "embedding": embedding,
         "chunking": {"size": config.CHUNK_SIZE, "overlap": config.CHUNK_OVERLAP},
-        "files": {"content": sha256(content)},
+        "files": {"content": sha256(content), "bm25": sha256(bm25_raw)},
     }
     if embedding:
         manifest["files"]["vectors"] = sha256(vectors_raw)
-    write_snapshot(version, content, vectors_raw, manifest)
+    write_index(content, vectors_raw, bm25_raw, manifest)
     print(json.dumps({"version": version, "sources": len(notes), "chunks": len(chunks), "mode": "hybrid" if embedding else "keyword preview", "reused": reused, "indexDirectory": str(config.INDEX_DIR)}, indent=2))
 
 
-def write_snapshot(version, content, vectors, manifest):
+def write_index(content, vectors, bm25, manifest):
     config.INDEX_DIR.mkdir(parents=True, exist_ok=True)
-    folder = config.INDEX_DIR / version
-    manifest_path = folder / "manifest.json"
-    if manifest_path.exists():
-        old = json.loads(manifest_path.read_text(encoding="utf-8"))
-        if old["files"] != manifest["files"]:
-            raise ValueError("A version with different contents already exists. Index snapshots are immutable.")
-    else:
-        pending = config.INDEX_DIR / f"{version}-{os.getpid()}.tmp"
-        pending.mkdir()
-        (pending / "content.json").write_bytes(content)
-        if vectors:
-            (pending / "vectors.f32").write_bytes(vectors)
-        (pending / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
-        os.replace(pending, folder)
-    pointer = config.INDEX_DIR / f"active-{os.getpid()}.tmp"
-    pointer.write_text(json.dumps({"version": version}) + "\n", encoding="utf-8")
-    os.replace(pointer, config.INDEX_DIR / "active.json")
+    files = {"content.json": content, "bm25.pkl": bm25, "manifest.json": (json.dumps(manifest, indent=2) + "\n").encode("utf-8")}
+    if vectors:
+        files["vectors.f32"] = vectors
+    # Prepare all files before replacing the existing index.
+    for name, data in files.items():
+        (config.INDEX_DIR / (name + ".tmp")).write_bytes(data)
+    for name in ("content.json", "vectors.f32", "bm25.pkl", "manifest.json"):
+        if name in files:
+            os.replace(config.INDEX_DIR / (name + ".tmp"), config.INDEX_DIR / name)
+    if not vectors:
+        (config.INDEX_DIR / "vectors.f32").unlink(missing_ok=True)
 
 
 if __name__ == "__main__":

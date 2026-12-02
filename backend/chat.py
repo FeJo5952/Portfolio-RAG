@@ -11,8 +11,7 @@ def validate_messages(value):
         if not isinstance(item, dict) or item.get("role") not in ("user", "assistant") or not isinstance(item.get("content"), str):
             raise ValueError("Invalid conversation.")
         content = item["content"].strip()
-        limit = config.MAX_QUESTION_CHARS if item["role"] == "user" else 6000
-        if not content or len(content) > limit:
+        if not content or (item["role"] == "user" and len(content) > config.MAX_QUESTION_CHARS):
             raise ValueError("A message is empty or too long.")
         messages.append({"role": item["role"], "content": content})
     if messages[-1]["role"] != "user":
