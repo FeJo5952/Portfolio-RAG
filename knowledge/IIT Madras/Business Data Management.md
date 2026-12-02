@@ -1,11 +1,11 @@
 ---
-title: What I learned in business data management
+title: Business Data Management
 category: learning
 evidence: learning_summary
 updated: 2026-11-30
 ---
 
-# My Business Data Management notes
+# Business Data Management
 
 I use my Business Data Management notes to connect my economics background with practical business analysis. I studied opportunity cost, sunk cost, demand and supply, elasticity, and organizational buying.
 

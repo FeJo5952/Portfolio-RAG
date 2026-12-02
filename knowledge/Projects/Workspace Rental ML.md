@@ -1,11 +1,11 @@
 ---
-title: My workspace rental price-tier coursework project
+title: Workspace Rental Price Prediction
 category: project
 evidence: coursework_project
 updated: 2026-11-30
 ---
 
-# My workspace rental price-tier project
+# Workspace Rental Price Prediction
 
 I worked on this project as part of the Machine Learning Practice coursework in the IIT Madras Diploma in Data Science. The task is to use details about a workspace listing to predict one of four price tiers. The target column is `price_tier`. I used macro F1 as the main metric because it gives each class equal weight.
 

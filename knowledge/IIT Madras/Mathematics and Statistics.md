@@ -1,11 +1,11 @@
 ---
-title: What I learned in mathematics, probability, and statistics
+title: Mathematics and Statistics
 category: learning
 evidence: learning_summary
 updated: 2026-11-30
 ---
 
-# My mathematics, probability, and statistics notes
+# Mathematics and Statistics
 
 In my IIT Madras coursework, I have studied linear algebra, calculus, probability, descriptive statistics, and common probability distributions. These are learning notes; they do not mean that I have finished the diploma or every course.
 

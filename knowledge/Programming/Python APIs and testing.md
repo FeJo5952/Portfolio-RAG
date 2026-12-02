@@ -1,11 +1,11 @@
 ---
-title: What I have learned about Python APIs and testing
+title: Python, APIs and Testing
 category: learning
 evidence: learning_summary
 updated: 2026-11-30
 ---
 
-# Python, APIs, and testing
+# Python, APIs and Testing
 
 ## Python fundamentals
 

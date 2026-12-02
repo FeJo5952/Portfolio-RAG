@@ -1,11 +1,11 @@
 ---
-title: My Deloitte analysis experience
+title: Deloitte
 category: experience
 evidence: professional_summary
 updated: 2026-11-30
 ---
 
-# My experience at Deloitte
+# Deloitte
 
 After my economics degree, I worked at Deloitte on impact evaluation for corporate social responsibility (CSR) projects. I used Excel and basic data analysis to review where project money had gone, which areas showed results, and whether each project had met its aims. I brought the findings together in a final report for the client.
 

@@ -1,11 +1,11 @@
 ---
-title: My gameplay object detection experiment
+title: YOLOv8 and DeepSORT Experiment
 category: project
 evidence: implemented_project
 updated: 2026-11-30
 ---
 
-# My gameplay object detection experiment
+# YOLOv8 and DeepSORT Experiment
 
 At Parentof, I wanted to try computer vision on gameplay footage, so I made a small object-detection experiment. I labelled about 100 images and trained a basic YOLOv8 model. I then used OpenCV and DeepSORT to process video and follow detections across frames. My workflow produced an annotated video and tracking and summary outputs.
 

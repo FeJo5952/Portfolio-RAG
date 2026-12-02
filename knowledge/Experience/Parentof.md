@@ -1,11 +1,11 @@
 ---
-title: My Data Analyst experience at Parentof
+title: Parentof
 category: experience
 evidence: professional_summary
 updated: 2026-11-30
 ---
 
-# My experience at Parentof
+# Parentof
 
 I joined Parentof as a Data Analyst in August 2025. My latest professional record, dated 29 November 2026, describes the role as ongoing. That is a dated snapshot, so please confirm whether I still work there.
 

@@ -1,19 +1,27 @@
 ---
-title: What I have learned about SQL and data analysis
+title: SQL and Data Analysis
 category: learning
 evidence: learning_summary
 updated: 2026-11-30
 ---
 
-# SQL and practical data analysis
+# SQL and Data Analysis
 
-## SQL
+## Tables, keys and normalization
 
 In my SQL notes, I cover relational tables, normalization, joins, grouping, filtering, and aggregation. I use a primary key to identify a row and a foreign key to describe a relationship between tables. Normalization helps reduce repeated facts and update problems by organizing related data.
 
-I use `INNER JOIN` when I want rows that match in both tables. `LEFT JOIN` keeps every row from the left table and fills in `NULL` when there is no match on the right. `WHERE` filters individual rows before grouping; `HAVING` filters groups after aggregation. `COUNT(*)` counts rows, while `COUNT(column)` skips `NULL` values in that column.
+## Joining tables
+
+I use `INNER JOIN` when I want rows that match in both tables. `LEFT JOIN` keeps every row from the left table and fills in `NULL` when there is no match on the right. Before joining, I check the keys because a many-to-many join can multiply rows unexpectedly.
+
+## Filtering and aggregation
+
+`WHERE` filters individual rows before grouping; `HAVING` filters groups after aggregation. `COUNT(*)` counts rows, while `COUNT(column)` skips `NULL` values in that column.
 
 I use `GROUP BY` to make groups for aggregation. A window function can calculate over related rows without collapsing the whole group into one row. A common table expression can make a multi-step query easier for me to read.
+
+## SQL in my RAG project
 
 My local RAG project's PostgreSQL catalog gives me a practical example of tables, foreign keys, views, aggregates, and restricted database roles. I learned that generated SQL can run without errors and still answer the wrong question, so I need to evaluate whether the result is correct too.
 

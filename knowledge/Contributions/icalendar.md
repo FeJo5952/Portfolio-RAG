@@ -1,11 +1,11 @@
 ---
-title: Two merged Python icalendar contributions
+title: Python icalendar Contributions
 category: contribution
 evidence: contribution_notes
 updated: 2026-11-30
 ---
 
-# My contributions to Python icalendar
+# Python icalendar Contributions
 
 I wanted to make a contribution to an open-source Python project. I discussed the idea with Claude, which suggested the `icalendar` library as a place to look. I explored issues in the project and worked on two changes that were later merged. I used AI assistance while preparing the changes and have disclosed that in my contribution notes.
 

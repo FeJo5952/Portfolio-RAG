@@ -1,11 +1,11 @@
 ---
-title: My Premier League Elo dashboard
+title: Premier League Elo Dashboard
 category: project
 evidence: implemented_project
 updated: 2026-11-30
 ---
 
-# My Premier League Elo dashboard
+# Premier League Elo Dashboard
 
 I was reading an article about chess Elo ratings when I noticed how fair the system seemed as a way to compare players. I started wondering whether I could apply the same idea to football teams, where ordinary league rankings only show the current table and do not express how a team's strength changes from match to match. That question became my first Python project.
 

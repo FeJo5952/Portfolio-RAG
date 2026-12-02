@@ -1,11 +1,11 @@
 ---
-title: My personal and portfolio RAG assistants
+title: Personal and Portfolio RAG Assistants
 category: project
 evidence: work_in_progress
 updated: 2026-12-01
 ---
 
-# My retrieval-augmented generation projects
+# Personal and Portfolio RAG Assistants
 
 I have worked on two related retrieval-augmented generation (RAG) assistants. One helps me search my personal Obsidian notes on my computer. The other is this public portfolio assistant, which helps visitors learn about my work. Both retrieve relevant passages before asking a language model to write an answer, but they use different notes and serve different audiences.
 
