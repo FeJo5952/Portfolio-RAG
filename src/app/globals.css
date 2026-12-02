@@ -158,6 +158,12 @@ a:focus-visible, button:focus-visible, textarea:focus-visible, summary:focus-vis
 .section-heading h2 { font-weight: 550; font-size: 26px; line-height: 1.3; letter-spacing: -.65px; margin: 0; text-wrap: balance; }
 .section-body { min-width: 0; border: 1px solid #c7d5c2; border-left: 4px solid var(--accent); border-radius: 5px 14px 14px 5px; background: #f8faf5; padding: 26px 30px; }
 .section-cards { min-width: 0; display: grid; gap: 16px; }
+.card-heading { display: flex; align-items: center; gap: 14px; min-height: 40px; margin-bottom: 18px; }
+.card-heading h3 { color: #2e4933; font-size: 21px; font-weight: 600; line-height: 1.3; margin: 0; }
+.card-heading .tiny-label { display: block; margin-bottom: 3px; }
+.section-icon, .company-logo { width: 40px; height: 40px; flex: none; display: flex; align-items: center; justify-content: center; border-radius: 8px; overflow: hidden; }
+.section-icon { color: var(--accent); background: #e8f0e5; border: 1px solid #d5e3d0; }
+.section-icon svg { width: 22px; height: 22px; }
 .content-heading { color: #2e4933; font-size: 20px; font-weight: 600; line-height: 1.4; margin: 0 0 16px; padding-bottom: 10px; border-bottom: 1px solid #dbe5d8; }
 .section-body p + .content-heading { margin-top: 28px; }
 .section-body > p:first-child, .about-intro-copy > p:first-child { text-indent: 0; }
@@ -165,9 +171,9 @@ a:focus-visible, button:focus-visible, textarea:focus-visible, summary:focus-vis
 .entry-heading { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px 16px; margin-bottom: 16px; }
 .entry-heading h3 { font-weight: 500; font-size: 23px; margin: 0; letter-spacing: -.4px; }
 .entry-heading span { font-size: 17px; font-weight: 550; color: var(--accent); }
-.company-identity { display: flex; align-items: center; gap: 16px; min-width: 0; }
-.company-logo { width: 112px; height: 64px; padding: 8px; display: flex; align-items: center; justify-content: center; background: #fff; border: 1px solid var(--line); border-radius: 8px; flex: none; }
-.company-logo img { width: 100%; height: 44px; object-fit: contain; }
+.company-identity { display: flex; align-items: center; gap: 14px; min-width: 0; }
+.company-logo { background: #fff; border: 1px solid var(--line); }
+.company-logo img { width: 100%; height: 100%; object-fit: contain; }
 .experience-role { display: block; margin-top: 3px; }
 .entry-heading .experience-dates { margin: 0; font-size: 13px; color: var(--muted); white-space: nowrap; }
 .project-list { display: flex; flex-direction: column; }

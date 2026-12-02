@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import parentofLogo from "../parentof.webp";
-import deloitteLogo from "../deloitte.png";
+import parentofLogo from "../parentof-icon.png";
+import deloitteLogo from "../deloitte-icon.png";
 export const metadata: Metadata = { title: "About — Felix John" };
 
 const projects = [
@@ -20,6 +20,18 @@ const projects = [
     tags: ["pandas", "Plotly", "Streamlit"],
   },
 ];
+
+function SectionIcon({ kind }: { kind: "education" | "interests" | "rag" | "football" | "contribution" | "skills" }) {
+  const paths = {
+    education: <><path d="m3 9 9-5 9 5-9 5-9-5Z"/><path d="M6 11v5c3 3 9 3 12 0v-5M21 9v6"/></>,
+    interests: <><path d="M12 20s-7-4.4-7-9a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 4.6-7 9-7 9Z"/></>,
+    rag: <><path d="M6 4h9l3 3v13H6z"/><path d="M14 4v4h4M9 12h6M9 15h6"/><circle cx="16.5" cy="17.5" r="2.5"/><path d="m18.5 19.5 2 2"/></>,
+    football: <><circle cx="12" cy="12" r="8"/><path d="m12 8-3 2 1 4h4l1-4-3-2ZM12 4v4M4.5 10l4.5 1M19.5 10 15 11M7 18l3-4M17 18l-3-4"/></>,
+    contribution: <><circle cx="7" cy="6" r="2"/><circle cx="17" cy="6" r="2"/><circle cx="7" cy="18" r="2"/><path d="M7 8v8M17 8v2a4 4 0 0 1-4 4h-2a4 4 0 0 0-4 4"/></>,
+    skills: <><path d="m8 8-4 4 4 4M16 8l4 4-4 4M14 5l-4 14"/></>,
+  };
+  return <span className="section-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">{paths[kind]}</svg></span>;
+}
 
 export default function About() {
   return (
@@ -42,13 +54,13 @@ export default function About() {
         <div className="section-heading"><p className="eyebrow">01 / Background</p><h2 id="background-title">Economics, then data science.</h2></div>
         <div className="section-cards">
         <div className="section-body">
-          <h3 className="content-heading">Education &amp; background</h3>
+          <div className="card-heading"><SectionIcon kind="education" /><h3>Education &amp; background</h3></div>
           <p>I completed a BA Economics (Honours) at Christ University, Bengaluru, from 2021 to 2024. Before that, I studied Physics, Chemistry, Mathematics, and Computer Science at Sainik School Kazhakootam.</p>
           <p>I’m currently pursuing the IIT Madras Diploma in Data Science, expected to finish around May 2027. Relevant coursework includes mathematics, statistics, business data management, machine learning foundations, techniques, and practice.</p>
           <p>My economics degree gave me a foundation in economic analysis.</p>
         </div>
         <div className="section-body">
-          <h3 className="content-heading">Beyond study</h3>
+          <div className="card-heading"><SectionIcon kind="interests" /><h3>Beyond study</h3></div>
           <p>I’m 23 and based in Bengaluru. Outside work and study, I play football and sometimes guitar.</p>
           <p>Alongside formal study, I build projects and contribute to open source. This portfolio brings together those projects and selected learning notes, with the evidence and limitations available to read.</p>
         </div>
@@ -59,7 +71,7 @@ export default function About() {
         <div className="section-cards">
           <div className="section-body experience-entry">
             <div className="entry-heading">
-              <div className="company-identity"><div className="company-logo"><Image src={parentofLogo} alt="" width={112} height={44} /></div><div><h3>Parentof</h3><span className="experience-role">Data Analyst</span></div></div>
+              <div className="company-identity"><div className="company-logo"><Image src={parentofLogo} alt="" width={40} height={40} /></div><div><h3>Parentof</h3><span className="experience-role">Data Analyst</span></div></div>
               <p className="experience-dates"><time dateTime="2025-08">Aug 2025</time> – Present</p>
             </div>
             <p>My work grew from analysis, Excel, and Python scripts into ML pipelines, API services, and cloud deployment. The experience includes FastAPI and GCP Cloud Run / Cloud Build service work.</p>
@@ -67,7 +79,7 @@ export default function About() {
           </div>
           <div className="section-body experience-entry">
             <div className="entry-heading">
-              <div className="company-identity"><div className="company-logo"><Image src={deloitteLogo} alt="" width={112} height={44} /></div><div><h3>Deloitte</h3><span className="experience-role">Analyst</span></div></div>
+              <div className="company-identity"><div className="company-logo"><Image src={deloitteLogo} alt="" width={40} height={40} /></div><div><h3>Deloitte</h3><span className="experience-role">Analyst</span></div></div>
               <p className="experience-dates"><time dateTime="2024-08">Aug 2024</time> – <time dateTime="2025-07">Jul 2025</time></p>
             </div>
           <p>I evaluated the impact of CSR projects through Excel and data analysis: where funding had gone, which areas showed success, and whether a project met its aims. I brought the findings together in a final report for the client.</p>
@@ -78,8 +90,7 @@ export default function About() {
         <div className="section-heading"><p className="eyebrow">03 / Selected work</p><h2 id="work-title">A few things I’ve built.</h2></div>
         <div className="section-cards">
           {projects.map((project, i) => <article className="section-body project" key={project.file}>
-            <div className="project-topline"><span className="project-number">0{i + 1}</span><span className="tiny-label">{project.category}</span></div>
-            <h3><a href={project.url} target="_blank" rel="noopener noreferrer">{project.title}<span className="project-arrow" aria-hidden="true"> ↗</span></a></h3><p>{project.description}</p>
+            <div className="card-heading"><SectionIcon kind={i === 0 ? "rag" : "football"} /><div><span className="tiny-label">{project.category}</span><h3><a href={project.url} target="_blank" rel="noopener noreferrer">{project.title}<span className="project-arrow" aria-hidden="true"> ↗</span></a></h3></div></div><p>{project.description}</p>
             <div className="tags">{project.tags.map((tag) => <span key={tag}>{tag}</span>)}</div>
           </article>)}
         </div>
@@ -88,14 +99,12 @@ export default function About() {
         <div className="section-heading"><p className="eyebrow">04 / Open source</p><h2 id="contributions-title">Working in an existing codebase.</h2></div>
         <div className="section-cards">
             <article className="section-body project">
-              <span className="tiny-label">Python icalendar, Merged</span>
-              <h3><a href="https://github.com/collective/icalendar/pull/1933" target="_blank" rel="noopener noreferrer">PR #1933 <span className="project-arrow" aria-hidden="true">↗</span></a></h3>
+              <div className="card-heading"><SectionIcon kind="contribution" /><div><span className="tiny-label">Python icalendar, Merged</span><h3><a href="https://github.com/collective/icalendar/pull/1933" target="_blank" rel="noopener noreferrer">PR #1933 <span className="project-arrow" aria-hidden="true">↗</span></a></h3></div></div>
               <p>I added a case-insensitive enum lookup with a configurable default, type hints, tests, and documentation.</p>
               <a className="text-link" href="https://github.com/collective/icalendar/issues/1921" target="_blank" rel="noopener noreferrer">Issue #1921 <span aria-hidden="true">↗</span></a>
             </article>
             <article className="section-body project">
-              <span className="tiny-label">Python icalendar, Merged</span>
-              <h3><a href="https://github.com/collective/icalendar/pull/1961" target="_blank" rel="noopener noreferrer">PR #1961 <span className="project-arrow" aria-hidden="true">↗</span></a></h3>
+              <div className="card-heading"><SectionIcon kind="contribution" /><div><span className="tiny-label">Python icalendar, Merged</span><h3><a href="https://github.com/collective/icalendar/pull/1961" target="_blank" rel="noopener noreferrer">PR #1961 <span className="project-arrow" aria-hidden="true">↗</span></a></h3></div></div>
               <p>I fixed enum members failing to round-trip through pickle when their names differed from their values, and added regression tests.</p>
               <a className="text-link" href="https://github.com/collective/icalendar/issues/1960" target="_blank" rel="noopener noreferrer">Issue #1960 <span aria-hidden="true">↗</span></a>
             </article>
@@ -104,6 +113,7 @@ export default function About() {
       <section className="about-section" aria-labelledby="tools-title">
         <div className="section-heading"><p className="eyebrow">05 / Tools & interests</p><h2 id="tools-title">What I work with.</h2></div>
         <div className="section-body">
+          <div className="card-heading"><SectionIcon kind="skills" /><h3>Technical skills</h3></div>
           <p>These tools appear across my work, projects, and coursework. My experience varies by topic, and I’m continuing to deepen it.</p>
           <dl className="tool-list">
             <div><dt>Analysis</dt><dd className="tags">{["Python", "SQL", "pandas", "NumPy", "seaborn", "Excel", "Plotly"].map((tool) => <span key={tool}>{tool}</span>)}</dd></div>
