@@ -19,6 +19,14 @@ For search, I combine semantic similarity with BM25 keyword search. Reciprocal r
 
 I am building this assistant so recruiters and other visitors can ask questions about my background, experience, projects, open-source work, and learning. I want it to make my portfolio easier to explore: visitors can ask a question instead of searching through a long page. The assistant should help them understand who I am and what I have worked on.
 
+## My role and use of Codex
+
+I defined the product idea, chose what the assistant should help visitors learn, and guided the design through my own feedback and revisions. The Next.js and React frontend was vibe coded with Codex, while I directed and reviewed its design and product choices.
+
+I worked on my original local RAG system and chose the RAG approach and requirements for this public portfolio. The local assistant and this portfolio are separate projects.
+
+## How the portfolio assistant works
+
 I use a Next.js website with a Python backend, GPT-OSS 120B through Groq for answers, and Gemini embeddings for semantic search. I keep a reviewed set of Markdown notes in the project. A Python ingestion script splits the notes into passages, asks Gemini to embed them, and writes a versioned index. The application loads that index into memory.
 
 When a visitor asks a question, the application combines vector similarity with BM25 keyword search using reciprocal rank fusion. It sends the most relevant passages and the question to Groq. The answer cites those passages, and visitors can open the public notes to read more. The notes are written in first person so they sound like my own account of my background and work.
