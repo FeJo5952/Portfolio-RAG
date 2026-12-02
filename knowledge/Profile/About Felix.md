@@ -13,13 +13,13 @@ updated: 2026-12-01
 - **Email:** [felixjohn5952@gmail.com](mailto:felixjohn5952@gmail.com)
 - **LinkedIn:** [linkedin.com/in/felixjohn5952](https://www.linkedin.com/in/felixjohn5952/)
 - **GitHub:** [github.com/FeJo5952](https://github.com/FeJo5952)
-- **Résumé / CV:** [View or download my résumé on Google Drive](https://drive.google.com/file/d/1tu847yYp_X7SnOcKzrN2p5CG7xVhMFw7/view?usp=drive_link)
+- **Resume / CV:** [View or download my Resume on Google Drive](https://drive.google.com/file/d/1tu847yYp_X7SnOcKzrN2p5CG7xVhMFw7/view?usp=drive_link)
 - **Age:** 23 (as of December 2026)
 - **Current location:** Bengaluru (Bangalore), India
 
 If you would like to contact me about my work, projects, or job opportunities, you can email me or connect with me on LinkedIn. You can explore my public repositories on GitHub. These are my public professional contact details; I do not publish my phone number here.
 
-My résumé is available through the public Google Drive link above. Open it to view the PDF or download a copy using Google Drive's download button.
+My resume is available through the public Google Drive link above. Open it to view the PDF or download a copy using Google Drive's download button.
 
 ## My background
 

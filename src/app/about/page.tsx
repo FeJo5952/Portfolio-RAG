@@ -27,7 +27,7 @@ export default function About() {
       <section className="about-intro" aria-labelledby="about-title">
         <div className="about-name-row">
           <h1 id="about-title">Hi, I'm Felix John<span className="accent">.</span></h1>
-          <a className="resume-link" href="https://drive.google.com/file/d/1tu847yYp_X7SnOcKzrN2p5CG7xVhMFw7/view?usp=drive_link" target="_blank" rel="noopener noreferrer" title="Open my résumé in Google Drive to view or download it">Download résumé <span aria-hidden="true">↗</span></a>
+          <a className="resume-link" href="https://drive.google.com/file/d/1tu847yYp_X7SnOcKzrN2p5CG7xVhMFw7/view?usp=drive_link" target="_blank" rel="noopener noreferrer" title="Open my resume in Google Drive to view or download it">Download Resume <span aria-hidden="true">↗</span></a>
         </div>
         <div className="about-intro-copy">
           <p>I’m a 23-year-old economics graduate based in Bengaluru. I’ve always been interested in finance, mathematics, and statistics, especially how they can help us understand and solve problems in everyday life.</p>
@@ -86,13 +86,13 @@ export default function About() {
           <p>I contributed two merged changes to the Python <strong>icalendar</strong> library, improving enum lookup and fixing a serialization bug. Both changes include tests and documentation.</p>
           <div className="contribution-grid">
             <article className="project">
-              <span className="tiny-label">Python icalendar · Merged</span>
+              <span className="tiny-label">Python icalendar, Merged</span>
               <h3><a href="https://github.com/collective/icalendar/pull/1933" target="_blank" rel="noopener noreferrer">PR #1933 <span className="project-arrow" aria-hidden="true">↗</span></a></h3>
               <p>I added a case-insensitive enum lookup with a configurable default, type hints, tests, and documentation.</p>
               <a className="text-link" href="https://github.com/collective/icalendar/issues/1921" target="_blank" rel="noopener noreferrer">Issue #1921 <span aria-hidden="true">↗</span></a>
             </article>
             <article className="project">
-              <span className="tiny-label">Python icalendar · Merged</span>
+              <span className="tiny-label">Python icalendar, Merged</span>
               <h3><a href="https://github.com/collective/icalendar/pull/1961" target="_blank" rel="noopener noreferrer">PR #1961 <span className="project-arrow" aria-hidden="true">↗</span></a></h3>
               <p>I fixed enum members failing to round-trip through pickle when their names differed from their values, and added regression tests.</p>
               <a className="text-link" href="https://github.com/collective/icalendar/issues/1960" target="_blank" rel="noopener noreferrer">Issue #1960 <span aria-hidden="true">↗</span></a>

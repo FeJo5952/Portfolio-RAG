@@ -16,8 +16,8 @@ def main():
         raise ValueError("knowledge/ changed. Run python scripts/build_index.py before deploying.")
     if index["manifest"]["chunking"] != {"size": config.CHUNK_SIZE, "overlap": config.CHUNK_OVERLAP}:
         raise ValueError("Chunk settings changed. Rebuild the index.")
-    if config.CHAT_ENABLED and (not index["manifest"]["embedding"] or not config.GROQ_KEY or not config.GEMINI_KEY):
-        raise ValueError("CHAT_ENABLED=true requires a Gemini index and both API keys.")
+    if not index["manifest"]["embedding"] or not config.GROQ_KEY or not config.GEMINI_KEY:
+        raise ValueError("Chat requires a Gemini index and both API keys.")
     mode = "hybrid ready" if index["manifest"]["embedding"] else "keyword preview"
     print(f"Index checked: {len(index['sources'])} sources, {len(index['chunks'])} chunks, {mode}.")
 

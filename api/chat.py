@@ -8,7 +8,7 @@ from http.server import BaseHTTPRequestHandler
 from backend import config
 from backend.chat import make_context, search_question, validate_messages
 from backend.http import JsonHandler, allowed_request, send_event, start_stream
-from backend.index import hybrid_search, keyword_search, load_index
+from backend.index import hybrid_search, load_index
 from backend.providers import ProviderError, chat_request, embed, read_chat_events
 
 
@@ -31,31 +31,16 @@ class handler(JsonHandler):
         try:
             index = load_index()
             question = search_question(messages)
-            ready = config.CHAT_ENABLED and config.GROQ_KEY and config.GEMINI_KEY and index["manifest"]["embedding"]
+            if not index["manifest"]["embedding"]:
+                raise ProviderError(503, "The search index needs to be rebuilt with embeddings.")
             start = time.perf_counter()
-            if ready:
-                hits = hybrid_search(index, question, embed(question, "RETRIEVAL_QUERY"))
-                mode = "hybrid"
-            else:
-                hits = keyword_search(index, question, config.TOP_K)
-                mode = "keyword"
+            hits = hybrid_search(index, question, embed(question, "RETRIEVAL_QUERY"))
             context, sources = make_context(hits)
             retrieval_ms = round((time.perf_counter() - start) * 1000)
-            if not ready:
-                if sources:
-                    answer = "This preview searches the portfolio notes; generated answers are not enabled yet. These passages may help:\n\n" + "\n\n".join(f"**{source['title']} [S{i + 1}]**\n\n{source['excerpt'][:500]}" for i, source in enumerate(sources[:3]))
-                else:
-                    answer = "I couldn't find a matching passage in the portfolio notes. Try a project name, a skill, or a more specific question."
-                start_stream(self)
-                stream_started = True
-                send_event(self, "sources", sources=sources, mode=mode, version=index["manifest"]["version"])
-                send_event(self, "delta", text=answer)
-                send_event(self, "done", retrievalMs=retrieval_ms, generationMs=0)
-                return
             upstream = chat_request(messages, context)
             start_stream(self)
             stream_started = True
-            send_event(self, "sources", sources=sources, mode=mode, version=index["manifest"]["version"])
+            send_event(self, "sources", sources=sources, mode="hybrid", version=index["manifest"]["version"])
             generation_start = time.perf_counter()
             full_text = ""
             usage = None

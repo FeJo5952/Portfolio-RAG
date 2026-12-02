@@ -17,38 +17,29 @@ def setting(name, default):
     return os.getenv(name, default)
 
 
-def number(name, default):
-    return int(setting(name, str(default)))
-
-
-def project_path(name, default):
-    value = Path(setting(name, default))
-    return value if value.is_absolute() else ROOT / value
-
-
+# API keys stay private in the environment.
 GROQ_KEY = setting("GROQ_API_KEY", "")
-GROQ_URL = setting("GROQ_BASE_URL", "https://api.groq.com/openai/v1").rstrip("/")
-CHAT_MODEL = setting("CHAT_MODEL", "openai/gpt-oss-120b")
-TRANSCRIPTION_MODEL = setting("TRANSCRIPTION_MODEL", "whisper-large-v3-turbo")
-REASONING_EFFORT = setting("CHAT_REASONING_EFFORT", "low")
 GEMINI_KEY = setting("GEMINI_API_KEY", "")
-GEMINI_URL = setting("GEMINI_BASE_URL", "https://generativelanguage.googleapis.com/v1beta").rstrip("/")
+# Model choices can be changed through .env or Vercel settings.
+CHAT_MODEL = setting("CHAT_MODEL", "openai/gpt-oss-120b")
 EMBED_MODEL = setting("EMBED_MODEL", "gemini-embedding-001")
-EMBED_DIMENSIONS = number("EMBED_DIMENSIONS", 768)
-KNOWLEDGE_DIR = project_path("KNOWLEDGE_DIR", "knowledge")
-INDEX_DIR = project_path("INDEX_DIR", "data/index")
-REVIEW_DIR = project_path("REVIEW_DIR", "review")
-CHUNK_SIZE = number("CHUNK_SIZE", 1200)
-CHUNK_OVERLAP = number("CHUNK_OVERLAP", 150)
-TOP_K = number("TOP_K", 5)
-RETRIEVAL_CANDIDATES = number("RETRIEVAL_CANDIDATES", 20)
-RRF_K = number("RRF_K", 60)
-MAX_CONTEXT_CHARS = number("MAX_CONTEXT_CHARS", 6500)
-EMBED_REQUEST_DELAY_MS = number("EMBED_REQUEST_DELAY_MS", 1200)
-MAX_QUESTION_CHARS = number("MAX_QUESTION_CHARS", 1200)
-MAX_HISTORY_MESSAGES = number("MAX_HISTORY_MESSAGES", 6)
-MAX_HISTORY_CHARS = number("MAX_HISTORY_CHARS", 2500)
-MAX_COMPLETION_TOKENS = number("MAX_COMPLETION_TOKENS", 1200)
-PROVIDER_TIMEOUT_SECONDS = number("PROVIDER_TIMEOUT_MS", 45000) / 1000
-REQUESTS_PER_MINUTE = number("REQUESTS_PER_MINUTE", 4)
-CHAT_ENABLED = setting("CHAT_ENABLED", "false").lower() == "true"
+REASONING_EFFORT = setting("CHAT_REASONING_EFFORT", "low")
+
+GROQ_URL = "https://api.groq.com/openai/v1"  # Groq API address.
+GEMINI_URL = "https://generativelanguage.googleapis.com/v1beta"  # Gemini API address.
+TRANSCRIPTION_MODEL = "whisper-large-v3-turbo"  # Groq model for voice input.
+EMBED_DIMENSIONS = 768  # Length of each document and question vector.
+KNOWLEDGE_DIR = ROOT / "knowledge"  # Public Markdown notes to ingest.
+INDEX_DIR = ROOT / "data"  # Saved searchable index snapshots.
+CHUNK_SIZE = 1000  # Maximum characters per note chunk.
+CHUNK_OVERLAP = 150  # Characters shared between adjacent chunks.
+TOP_K = 5  # Number of chunks passed on after ranking.
+RETRIEVAL_CANDIDATES = 20  # Candidates from each search method before fusion.
+RRF_K = 60  # Controls how much rank position affects reciprocal rank fusion.
+MAX_CONTEXT_CHARS = 5000  # Maximum retrieved characters sent to Groq.
+MAX_QUESTION_CHARS = 1000  # Maximum characters in one visitor question.
+MAX_HISTORY_MESSAGES = 6  # Maximum previous messages sent with a question.
+MAX_HISTORY_CHARS = 2500  # Maximum combined characters in earlier messages.
+MAX_COMPLETION_TOKENS = 1200  # Maximum tokens generated for an answer.
+PROVIDER_TIMEOUT_SECONDS = 45  # Maximum wait for provider network operations.
+REQUESTS_PER_MINUTE = 4  # Best-effort per-instance limit for each visitor.

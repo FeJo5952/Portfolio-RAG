@@ -31,7 +31,7 @@ function SourceList({ sources }: { sources: PublicSource[] }) {
 
 export function Chat() {
   const [chatReady, setChatReady] = useState(false);
-  const [questionLimit, setQuestionLimit] = useState(1200);
+  const [questionLimit, setQuestionLimit] = useState(1000);
   const [historyLimit, setHistoryLimit] = useState(6);
   const [messages, setMessages] = useState<Message[]>([]);
   const [input, setInput] = useState("");
@@ -52,7 +52,7 @@ export function Chat() {
   }, []);
 
   async function ask(question: string) {
-    if (busy || dictating || !question.trim()) return;
+    if (busy || dictating || !question.trim() || Array.from(question).length > questionLimit) return;
     const conversation = [...messages.filter((m) => !!m.content && !m.error).map(({ role, content }) => ({ role, content })).slice(-historyLimit),
       { role: "user" as const, content: question.trim() }];
     setMessages((current) => [...current, { role: "user", content: question.trim() }, { role: "assistant", content: "" }]);
@@ -102,7 +102,7 @@ export function Chat() {
     <div className="conversation" role="log" aria-live="polite" aria-relevant="additions text">
       <div className="chat-welcome">
         <h1>  Hi, I am <span className="accent">Ditto</span><span className="greeting-dots" aria-hidden="true">....</span></h1>
-        <p>Felix’s personal AI assistant · I'm here to guide you about his work, projects, and interests.</p>
+        <p>Felix’s personal AI assistant. I'm here to guide you about his work, projects, and interests.</p>
       </div>
       {messages.map((message, i) => <div className={`message ${message.role}`} key={i}>
         <span className="message-label">{message.role === "user" ? "You" : "Ditto"}</span>
@@ -114,14 +114,14 @@ export function Chat() {
     {error && <div className="chat-error" role="alert">{error}</div>}
     <form className="composer" onSubmit={(e) => { e.preventDefault(); ask(input); }}>
       <label className="sr-only" htmlFor="question">Ask about Felix's work</label>
-      <textarea id="question" rows={1} maxLength={questionLimit} value={input} onChange={(e) => setInput(e.target.value)} placeholder="What would you like to know about Felix?" disabled={busy || dictating}
+      <textarea id="question" rows={1} value={input} onChange={(e) => setInput(e.target.value)} placeholder="What would you like to know about Felix?" disabled={busy || dictating} aria-invalid={Array.from(input).length > questionLimit} aria-describedby={Array.from(input).length > questionLimit ? "question-limit" : undefined}
         onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) { e.preventDefault(); ask(input); } }} />
-      <div className="composer-bottom"><span role="status">{voiceStatus || (busy ? "Reading the notes…" : "Answers with sources")}</span><div className="composer-actions">
-        {chatReady && <Dictation disabled={busy} onTranscript={(text) => { setInput((current) => `${current}${current.trim() ? " " : ""}${text}`.slice(0, questionLimit)); setError(""); }}
+      <div className="composer-bottom"><span role="status" id="question-limit">{Array.from(input).length > questionLimit ? `Please keep your question to ${questionLimit} characters or fewer.` : voiceStatus || (busy ? "Reading the notes…" : "Answers with sources")}</span><div className="composer-actions">
+        {chatReady && <Dictation disabled={busy} onTranscript={(text) => { setInput((current) => `${current}${current.trim() ? " " : ""}${text}`); setError(""); }}
           onStatus={(status, active) => { setVoiceStatus(status); setDictating(active); }} onError={setError} />}
         {busy
         ? <button type="button" className="send" onClick={() => abort.current?.abort()}>Stop</button>
-        : <button className="send" type="submit" disabled={!input.trim() || dictating} aria-label={chatReady ? "Send message" : "Search notes"}><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg></button>}</div></div>
+        : <button className="send" type="submit" disabled={!input.trim() || dictating || Array.from(input).length > questionLimit} aria-label="Send message"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg></button>}</div></div>
     </form>
     {!messages.length && <div className="suggestions" aria-label="Suggested questions">{suggestions.map(({ label, question }) => <button key={label} disabled={busy || dictating} onClick={() => ask(question)}>{label}<span aria-hidden="true">↗</span></button>)}</div>}
   </section>;

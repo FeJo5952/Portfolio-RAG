@@ -39,9 +39,7 @@ def main():
     suffix = "keyword" if args.keyword_only else "gemini"
     version = sha256(version_bits.encode())[:16] + "-" + suffix
 
-    cache_key = sha256(compact_json(embedding).encode())[:12]
-    cache_file = config.REVIEW_DIR / f"embedding-cache-{cache_key}.json"
-    cache = json.loads(cache_file.read_text(encoding="utf-8")) if cache_file.exists() else {}
+    cache = {}  # Reuse unchanged vectors from the active index.
     try:
         previous = load_index()
         if previous["manifest"]["embedding"] == embedding:
@@ -55,7 +53,6 @@ def main():
     if embedding:
         if not config.GEMINI_KEY:
             raise ValueError("Add GEMINI_API_KEY to .env first.")
-        config.REVIEW_DIR.mkdir(parents=True, exist_ok=True)
         for position, chunk in enumerate(chunks, start=1):
             saved = cache.get(chunk["id"])
             if isinstance(saved, list) and len(saved) == config.EMBED_DIMENSIONS:
@@ -72,8 +69,6 @@ def main():
                         print("Gemini limit reached; waiting before retrying.")
                         time.sleep(15 * (attempt + 1))
                 cache[chunk["id"]] = vector
-                cache_file.write_text(json.dumps(cache), encoding="utf-8")
-                time.sleep(config.EMBED_REQUEST_DELAY_MS / 1000)
             vectors.append(vector)
             if position % 10 == 0 or position == len(chunks):
                 print(f"Prepared {position}/{len(chunks)} chunks ({reused} reused).")

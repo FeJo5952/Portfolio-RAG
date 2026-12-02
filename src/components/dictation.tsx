@@ -133,7 +133,7 @@ export function Dictation({ disabled, onTranscript, onStatus, onError }: Props) 
       recording.start(1000);
       timer.current = setTimeout(() => { if (recording.state !== "inactive") recording.stop(); }, 60000);
       setPhase("recording");
-      onStatus("Recording · tap stop to transcribe (up to 60s).", true);
+      onStatus("Recording. Tap stop to transcribe (up to 60s).", true);
     } catch (error) {
       release();
       if (mounted.current) {
@@ -150,7 +150,7 @@ export function Dictation({ disabled, onTranscript, onStatus, onError }: Props) 
     style={{ "--voice-level": voiceLevel } as React.CSSProperties} data-voice-active={voiceLevel > 0}
     disabled={disabled || phase === "permission" || phase === "transcribing"}
     aria-label={recording ? "Stop recording and transcribe" : "Dictate a question"}
-    title={recording ? "Stop recording and transcribe" : "Dictate a question · audio is sent to Groq"}
+    title={recording ? "Stop recording and transcribe" : "Dictate a question. Audio is sent to Groq."}
     onClick={() => recording ? recorder.current?.stop() : void start()}>
     <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
       {recording ? <rect x="7" y="7" width="10" height="10" rx="2" fill="currentColor" /> : <>

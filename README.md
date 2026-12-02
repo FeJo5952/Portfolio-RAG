@@ -14,13 +14,13 @@ npm run index:build
 npm run dev
 ```
 
-Run `vercel dev` to serve the Next.js site and Python functions together locally. `npm run dev` starts Next.js by itself. Review the Markdown files under `knowledge/` before enabling chat. Set `CHAT_ENABLED=true` in `.env` when the notes and index are ready.
+Run `vercel dev` to serve the Next.js site and Python functions together locally. `npm run dev` starts Next.js by itself. Review the Markdown files under `knowledge/` before deploying.
 
 The microphone records a short clip and sends it to the Python transcription function, which calls Groq. The transcript appears in the message box so the visitor can review it before sending. The application does not save the audio.
 
 ## How the index works
 
-The Markdown notes in `knowledge/` are the approved source collection. Run `npm run index:build` to execute `scripts/build_index.py`. Python reads and chunks the notes, gets Gemini embeddings for changed chunks, and writes a versioned snapshot under `data/index/`. Existing embeddings are reused where possible. Build the index again after any Markdown change.
+The Markdown notes in `knowledge/` are the approved source collection. Run `npm run index:build` to execute `scripts/build_index.py`. Python reads and chunks the notes, gets Gemini embeddings for changed chunks, and writes a versioned snapshot under `data/`. Unchanged embeddings are reused from the active index where possible. Build the index again after any Markdown change.
 
 The deployed assistant uses the index snapshot included in that deployment. A Vercel redeploy does **not** re-embed or ingest notes automatically. The deployment build only runs `scripts/check_index.py`, which checks that the committed index matches the committed notes and settings. Update notes, run `npm run index:build`, review the new snapshot, then commit and push both the notes and index. Vercel's automatic deployment will use that snapshot.
 
@@ -41,8 +41,7 @@ The same approved notes are included in the search index. Gemini receives note t
 | `backend/` | Python settings, Markdown loading, index reading, retrieval, prompt, and provider requests |
 | `scripts/` | Python index build/check and provider check |
 | `knowledge/` | First-person public notes reviewed for the portfolio |
-| `data/index/` | Versioned content and normalized embedding snapshots |
-| `review/` | Local embedding cache; ignored by Git and not deployed |
+| `data/` | Versioned content and normalized embedding snapshots |
 
 The small Python backend uses `requests` for provider APIs. Settings and `.env` loading use Python's standard library.
 
@@ -56,13 +55,13 @@ npm run providers:check
 npm run build
 ```
 
-The keyword-only index is an offline preview. It does not contain semantic embeddings or provide hybrid search. Hybrid retrieval uses the configured Gemini API and consumes its quota.
+The keyword-only index is an offline preview. Chat requires a Gemini index and both API keys.
 
 ## Vercel
 
 Deploy this project root with Vercel's Next.js framework preset. The root `api/*.py` files are Python Functions; `requirements.txt` installs their small runtime dependencies, and `.python-version` selects Python 3.12. Vercel supports Python Functions and streaming responses alongside the Next.js frontend. The `vercel.json` file includes the versioned index with those functions.
 
-Set the same server-side environment values in the Vercel project settings. Local `.env` values are not uploaded. Keep `INDEX_DIR=./data/index` for deployment. The Vercel build validates the packaged index but does not call Gemini to rebuild it.
+Set the same server-side environment values in the Vercel project settings. Local `.env` values are not uploaded. The index location is `data/`. The Vercel build validates the packaged index but does not call Gemini to rebuild it.
 
 The site and API are public and do not require sign-in. Provider rate limits are best-effort per function instance; shared Groq and Gemini account quotas remain the main limit. A free hosting or model tier is subject to the providers' current plan limits.
 
@@ -82,4 +81,4 @@ The site and API are public and do not require sign-in. Provider rate limits are
 | `node_modules/` | Installed frontend packages |
 | `.vercel/` | Local Vercel CLI project link and cache |
 
-Each `data/index/<version>/` folder is one saved search snapshot. `active.json` chooses the current version. Inside a snapshot, `content.json` holds the approved note text, chunks, and metadata; `vectors.f32` holds the Gemini vectors; `manifest.json` records counts, embedding settings, and checksums. Older versions are retained for rollback and are not searched alongside the active version. Never remove the active version without replacing it with a complete rebuilt index.
+Each `data/<version>/` folder is one saved search snapshot. `active.json` chooses the current version. Inside a snapshot, `content.json` holds the approved note text, chunks, and metadata; `vectors.f32` holds the Gemini vectors; `manifest.json` records counts, embedding settings, and checksums. Older versions are retained for rollback and are not searched alongside the active version. Never remove the active version without replacing it with a complete rebuilt index.
