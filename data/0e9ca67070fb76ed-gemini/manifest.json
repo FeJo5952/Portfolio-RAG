@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "version": "0e9ca67070fb76ed-gemini",
+  "createdAt": "2026-12-02T09:15:49Z",
+  "corpusHash": "464472d38572ce334d8d7fb38130e330373e1f351b1ba6449c5422f591915aef",
+  "sourceCount": 13,
+  "chunkCount": 69,
+  "embedding": {
+    "model": "gemini-embedding-001",
+    "dimensions": 768,
+    "normalized": true,
+    "documentTask": "RETRIEVAL_DOCUMENT",
+    "queryTask": "RETRIEVAL_QUERY"
+  },
+  "chunking": {
+    "size": 1000,
+    "overlap": 150
+  },
+  "files": {
+    "content": "118f1a3d4281a0512681f974ff425a608c5529f899bba3b670ee7c6abfa2c5db",
+    "vectors": "9789afcf9bf287001bf7efff2f6976b9341002b480c512ae69d1e5c8e16ee4ca"
+  }
+}

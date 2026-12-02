@@ -1,11 +1,11 @@
 ---
-title: Python, APIs and Testing
+title: Python
 category: learning
 evidence: learning_summary
 updated: 2026-11-30
 ---
 
-# Python, APIs and Testing
+# Python
 
 ## Python fundamentals
 
