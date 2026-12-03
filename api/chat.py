@@ -1,4 +1,4 @@
-"""POST /api/chat: search the private notes and stream a grounded answer."""
+"""POST /api/chat: search the public portfolio notes and stream a grounded answer."""
 
 import json
 import re

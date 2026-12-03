@@ -1,10 +1,10 @@
 {
   "schema": 1,
-  "version": "10d75a647c85ad22-gemini",
-  "createdAt": "2026-12-02T19:45:53Z",
-  "corpusHash": "c419e0006071e5103cf0118229d34777916a9235efbd6dad813d68bd39a8ff1d",
+  "version": "8b7a24d459d188e6-gemini",
+  "createdAt": "2026-12-03T07:27:07Z",
+  "corpusHash": "b8518d75c3e938194957bd89ac8304f52556d25894555ec655496950a8449248",
   "sourceCount": 13,
-  "chunkCount": 70,
+  "chunkCount": 71,
   "embedding": {
     "model": "gemini-embedding-001",
     "dimensions": 768,
@@ -16,8 +16,8 @@
     "overlap": 150
   },
   "files": {
-    "content": "c0651d02c1b23d95ef48e1b758bb1f1a9160cec316752f92edc0b96c2d6a499c",
-    "bm25": "54ab96394b9bb35498d8d99a040d372b86b1bce0783a9d58073f2245382ac714",
-    "vectors": "7f2e90756f7f681dacf22e4212cb500817572388c14b4d9ecfc4d755635a33d9"
+    "content": "e7b5ca748240fdc26c3fd3469f02c9814527047faf0c410dfdc876cfced7f676",
+    "bm25": "762008cc4d6dc98b6b2158c2c30f955ac36d982498085f9c55cab855472040b1",
+    "vectors": "b8c6ffe799ba98f16136b9c68b4cdfbf937b4a47e2e5689eacdfd2edb5b82886"
   }
 }

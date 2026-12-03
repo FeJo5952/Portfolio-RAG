@@ -2,7 +2,7 @@
 title: Personal and Portfolio RAG Assistants
 category: project
 evidence: work_in_progress
-updated: 2026-12-01
+updated: 2026-12-03
 ---
 
 # Personal and Portfolio RAG Assistants
@@ -17,7 +17,7 @@ For search, I combine semantic similarity with BM25 keyword search. Reciprocal r
 
 ## My public portfolio assistant
 
-I am building this assistant so recruiters and other visitors can ask questions about my background, experience, projects, open-source work, and learning. I want it to make my portfolio easier to explore: visitors can ask a question instead of searching through a long page. The assistant should help them understand who I am and what I have worked on.
+I built Ditto so recruiters and other visitors can ask questions about my background, experience, projects, open-source work, and learning. I want it to make my portfolio easier to explore: visitors can ask a question instead of searching through a long page. The assistant helps them understand who I am and what I have worked on. It is live at [portfolio-rag-azure.vercel.app](https://portfolio-rag-azure.vercel.app).
 
 ## My role and use of Codex
 
@@ -27,9 +27,11 @@ I worked on my original local RAG system and chose the RAG approach and requirem
 
 ## How the portfolio assistant works
 
-I use a Next.js website with a Python backend, GPT-OSS 120B through Groq for answers, and Gemini embeddings for semantic search. I keep a reviewed set of Markdown notes in the project. A Python ingestion script splits the notes into passages, asks Gemini to embed them, and writes a versioned index. The application loads that index into memory.
+I use a Next.js website with a Python backend, GPT-OSS 120B through Groq for answers, and Gemini Embedding 001 for semantic search. I keep a set of public Markdown notes in the project. A Python ingestion script splits the notes into passages, asks Gemini to embed them, and saves the current index in the project's index folder. The application loads that index into memory.
 
-When a visitor asks a question, the application combines vector similarity with BM25 keyword search using reciprocal rank fusion. It sends the most relevant passages and the question to Groq. The answer cites those passages, and visitors can open the public notes to read more. The notes are written in first person so they sound like my own account of my background and work.
+I use scikit-learn's cosine similarity to compare the question embedding with the saved passage embeddings. For keyword search, the index builder prepares a BM25Okapi object with the rank-bm25 library and saves it as bm25.pkl. This keeps the document preparation out of individual chat requests. When a question arrives, the application tokenizes it, gets BM25 scores from the saved object, and combines the keyword and semantic rankings using reciprocal rank fusion.
+
+The application selects up to five passages and sends their text and the question to Groq. The answer cites those passages, and visitors can open the full public notes to read more. My original Markdown files remain in the knowledge folder; the deployed app reads the saved copies in the index. The notes are written in first person so they sound like my own account of my background and work.
 
 The index is packaged with the application, so I do not need a separate ChromaDB or PostgreSQL service for this public project. When I edit the notes, I need to run the ingestion script to build a fresh index and include it in a new deployment. The deployed website does not read new files from my laptop automatically.
 
